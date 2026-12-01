@@ -86,12 +86,10 @@ class AACDecoderHelix : public AudioDecoder {
   /// Starts the processing
   bool begin() override {
     TRACED();
-    if (aac != nullptr) {
-      // aac->setDelay(CODEC_DELAY_MS);
-      aac->setInfoCallback(infoCallback, this);
-      aac->begin();
-    }
-    return true;
+    if (aac == nullptr) return false;
+    // aac->setDelay(CODEC_DELAY_MS);
+    aac->setInfoCallback(infoCallback, this);
+    return aac->begin();
   }
 
   /// Releases the reserved memory
@@ -100,7 +98,10 @@ class AACDecoderHelix : public AudioDecoder {
     if (aac != nullptr) aac->end();
   }
 
-  virtual _AACFrameInfo audioInfoEx() { return aac->audioInfo(); }
+  virtual _AACFrameInfo audioInfoEx() {
+    if (aac == nullptr) return _AACFrameInfo{};
+    return aac->audioInfo();
+  }
 
   AudioInfo audioInfo() override {
     AudioInfo result; 
@@ -130,6 +131,8 @@ class AACDecoderHelix : public AudioDecoder {
     while (open > 0) {
       int act_write =
           aac->write(data8 + processed, min(open, DEFAULT_BUFFER_SIZE));
+      // the decoder did not accept anything: stop instead of spinning forever
+      if (act_write <= 0) break;
       open -= act_write;
       processed += act_write;
     }
@@ -139,8 +142,10 @@ class AACDecoderHelix : public AudioDecoder {
   /// checks if the class is active
   virtual operator bool() override { return aac != nullptr && (bool)*aac; }
 
+  /// Decodes the data that is still buffered in the decoder. Call this at the
+  /// end of the stream only: a partially received frame is decoded as it is.
   void flush() {
-    //     aac->flush();
+    if (aac != nullptr) aac->flush();
   }
 
   /// notifies the subscriber about a change
@@ -160,10 +165,12 @@ class AACDecoderHelix : public AudioDecoder {
 
   /// Provides the maximum frame size - this is allocated on the heap and you
   /// can reduce the heap size my minimizing this value
-  size_t maxFrameSize() { return aac->maxFrameSize(); }
+  size_t maxFrameSize() { return aac != nullptr ? aac->maxFrameSize() : 0; }
 
   /// Define your optimized maximum frame size
-  void setMaxFrameSize(size_t len) { aac->setMaxFrameSize(len); }
+  void setMaxFrameSize(size_t len) {
+    if (aac != nullptr) aac->setMaxFrameSize(len);
+  }
 
   void setAudioInfoNotifications(bool active) {
     info_notifications_active = active;
@@ -171,10 +178,12 @@ class AACDecoderHelix : public AudioDecoder {
 
   /// Provides the maximum pwm buffer size - this is allocated on the heap and
   /// you can reduce the heap size my minimizing this value
-  size_t maxPCMSize() { return aac->maxPCMSize(); }
+  size_t maxPCMSize() { return aac != nullptr ? aac->maxPCMSize() : 0; }
 
   /// Define your optimized maximum pwm buffer size
-  void setMaxPCMSize(size_t len) { aac->setMaxPCMSize(len); }
+  void setMaxPCMSize(size_t len) {
+    if (aac != nullptr) aac->setMaxPCMSize(len);
+  }
 
  protected:
   libhelix::AACDecoderHelix *aac = nullptr;
