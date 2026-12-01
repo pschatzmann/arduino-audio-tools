@@ -86,8 +86,7 @@ class MP3DecoderHelix : public AudioDecoder {
       LOGE("Not enough memory for libhelix");
       return false;
     }
-    mp3->begin();
-    return true;
+    return mp3->begin();
   }
 
   /// Releases the reserved memory
@@ -96,7 +95,10 @@ class MP3DecoderHelix : public AudioDecoder {
     if (mp3 != nullptr) mp3->end();
   }
 
-  MP3FrameInfo audioInfoEx() { return mp3->audioInfo(); }
+  MP3FrameInfo audioInfoEx() {
+    if (mp3 == nullptr) return MP3FrameInfo{};
+    return mp3->audioInfo();
+  }
 
   AudioInfo audioInfo() override {
     AudioInfo baseInfo;
@@ -147,17 +149,21 @@ class MP3DecoderHelix : public AudioDecoder {
 
   /// Provides the maximum frame size - this is allocated on the heap and you
   /// can reduce the heap size my minimizing this value
-  size_t maxFrameSize() { return mp3->maxFrameSize(); }
+  size_t maxFrameSize() { return mp3 != nullptr ? mp3->maxFrameSize() : 0; }
 
   /// Define your optimized maximum frame size
-  void setMaxFrameSize(size_t len) { mp3->setMaxFrameSize(len); }
+  void setMaxFrameSize(size_t len) {
+    if (mp3 != nullptr) mp3->setMaxFrameSize(len);
+  }
 
   /// Provides the maximum pwm buffer size - this is allocated on the heap and
   /// you can reduce the heap size my minimizing this value
-  size_t maxPCMSize() { return mp3->maxPCMSize(); }
+  size_t maxPCMSize() { return mp3 != nullptr ? mp3->maxPCMSize() : 0; }
 
   /// Define your optimized maximum pwm buffer size
-  void setMaxPCMSize(size_t len) { mp3->setMaxPCMSize(len); }
+  void setMaxPCMSize(size_t len) {
+    if (mp3 != nullptr) mp3->setMaxPCMSize(len);
+  }
 
  protected:
   libhelix::MP3DecoderHelix *mp3 = nullptr;
