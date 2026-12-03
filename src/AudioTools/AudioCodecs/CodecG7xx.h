@@ -49,6 +49,10 @@ class G7xxDecoder : public AudioDecoder {
           dec_bits = 5;
           p_mime = "audio/g723_40";
           break;
+
+      case others:
+          LOGE("unsupported G7xx codec");
+          break;
     }
   }
 
@@ -156,6 +160,10 @@ class G7xxEncoder : public AudioEncoder {
           enc_routine = g723_40_encoder;
           enc_bits = 5;
           p_mime = "audio/g723_40";
+          break;
+
+      case others:
+          LOGE("unsupported G7xx codec");
           break;
     }
   }

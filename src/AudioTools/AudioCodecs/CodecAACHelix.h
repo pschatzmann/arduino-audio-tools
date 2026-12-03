@@ -142,8 +142,8 @@ class AACDecoderHelix : public AudioDecoder {
   /// checks if the class is active
   virtual operator bool() override { return aac != nullptr && (bool)*aac; }
 
-  /// Decodes the data that is still buffered in the decoder. Call this at the
-  /// end of the stream only: a partially received frame is decoded as it is.
+  /// Decodes the last complete frame that is still buffered in the decoder. Call
+  /// this at the end of the stream only. A partially received frame is not decoded.
   void flush() {
     if (aac != nullptr) aac->flush();
   }

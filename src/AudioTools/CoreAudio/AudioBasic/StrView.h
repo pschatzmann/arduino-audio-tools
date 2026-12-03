@@ -634,7 +634,7 @@ class StrView {
       grow(this->length() + insert_len);
       int move_len = this->len - pos + 1;
       memmove(chars + pos + insert_len, chars + pos, move_len);
-      strncpy(chars + pos, str, insert_len);
+      memcpy(chars + pos, str, insert_len);  // exactly the characters of str: no terminator is copied
     }
   }
 
