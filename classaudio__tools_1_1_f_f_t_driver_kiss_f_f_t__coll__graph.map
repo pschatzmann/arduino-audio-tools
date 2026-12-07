@@ -1,18 +1,26 @@
 <map id="FFTDriverKissFFT" name="FFTDriverKissFFT">
-<area shape="rect" id="Node000001" title="Driver for RealFFT." alt="" coords="155,225,289,252"/>
+<area shape="rect" id="Node000001" title="Driver for RealFFT." alt="" coords="260,225,395,252"/>
 <area shape="rect" id="Node000002" href="$classaudio__tools_1_1_f_f_t_driver.html" title="Abstract Class which defines the basic FFT functionality." alt="" coords="5,115,90,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,149,150,198,196,224,191,224,147,203,76,155"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,150,109,176,149,198,205,217,262,230,257,230,203,222,146,203,106,180,73,155"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="113,115,208,143"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="157,156,158,179,164,199,175,212,190,225,185,224,171,216,159,202,153,180,154,160"/>
-<area shape="rect" id="Node000004" href="$classaudio__tools_1_1_vector.html" title=" " alt="" coords="339,115,508,143"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="392,151,303,203,253,227,252,222,301,198,387,152"/>
-<area shape="rect" id="Node000005" href="$classint.html" title=" " alt="" coords="295,5,333,33"/>
-<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="314,46,301,121,287,163,267,202,243,227,241,222,263,199,282,161,295,120,310,50"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="323,46,334,69,348,89,365,102,385,114,380,114,362,107,345,93,329,72,321,51"/>
-<area shape="rect" id="Node000006" href="$classkiss__fft__cpx_01_5.html" title=" " alt="" coords="358,5,468,33"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="417,46,425,116,420,114,414,50"/>
-<area shape="rect" id="Node000007" href="$classaudio__tools_1_1_allocator.html" title="Memory allocateator which uses malloc." alt="" coords="492,5,571,33"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="515,44,475,93,444,117,442,112,471,89,511,47"/>
-<area shape="rect" id="Node000008" href="$classbool.html" title=" " alt="" coords="604,5,654,33"/>
-<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="620,46,607,72,586,93,549,112,509,124,508,118,547,107,583,89,602,69,616,49"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,156,156,180,164,199,178,209,201,217,263,231,257,231,200,222,176,213,160,202,151,181,152,160"/>
+<area shape="rect" id="Node000004" href="$classaudio__tools_1_1_vector.html" title=" " alt="" coords="332,115,502,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="399,154,340,227,336,222,394,156"/>
+<area shape="rect" id="Node000005" href="$classint.html" title=" " alt="" coords="308,5,347,33"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="316,45,302,92,299,117,299,142,311,187,324,225,319,223,306,189,294,143,293,117,297,91,312,49"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="323,46,324,70,331,90,344,103,362,115,356,114,341,107,327,92,319,71,320,50"/>
+<area shape="rect" id="Node000009" href="$classaudio__tools_1_1_vector.html" title=" " alt="" coords="636,115,758,143"/>
+<area shape="poly" id="edge10_Node000009_Node000005" title=" " alt="" coords="362,20,476,31,533,41,573,55,582,63,587,72,591,81,599,89,621,102,646,115,641,114,618,107,595,93,587,84,582,75,578,66,570,59,532,46,476,36,363,25"/>
+<area shape="rect" id="Node000006" href="$classkiss__fft__cpx_01_5.html" title=" " alt="" coords="161,5,270,33"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="229,44,247,69,269,89,299,104,334,117,329,118,297,109,266,93,243,72,228,49"/>
+<area shape="rect" id="Node000007" href="$classaudio__tools_1_1_allocator.html" title="Memory allocateator which uses malloc." alt="" coords="888,5,967,33"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="893,40,872,59,859,77,853,86,842,93,799,101,711,109,502,124,502,119,710,104,798,95,840,89,849,82,854,74,868,55,889,43"/>
+<area shape="poly" id="edge12_Node000009_Node000007" title=" " alt="" coords="948,43,959,69,959,81,954,93,940,103,921,111,871,122,813,128,758,130,757,125,813,123,870,117,919,106,938,98,949,89,954,80,954,70,946,48"/>
+<area shape="rect" id="Node000008" href="$classbool.html" title=" " alt="" coords="535,5,584,33"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="517,21,470,32,446,42,427,59,419,71,416,86,417,116,412,113,411,86,414,70,422,55,443,38,468,27,522,19"/>
+<area shape="poly" id="edge13_Node000009_Node000008" title=" " alt="" coords="599,23,636,34,669,55,681,69,689,85,697,116,692,113,684,87,676,72,666,59,634,39,599,28"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="640,148,373,227,372,222,634,147"/>
+<area shape="rect" id="Node000010" href="$classfloat.html" title=" " alt="" coords="1096,5,1146,33"/>
+<area shape="poly" id="edge14_Node000001_Node000010" title=" " alt="" coords="1138,44,1146,69,1145,82,1139,93,1111,124,1082,149,1054,169,1025,183,967,199,906,203,772,196,696,195,612,203,395,233,395,227,611,198,695,190,772,190,906,198,966,194,1023,178,1051,164,1079,145,1107,120,1135,89,1139,80,1140,70,1135,49"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="1102,44,1074,72,1039,93,986,107,912,117,758,128,758,123,911,112,985,102,1037,89,1071,68,1097,46"/>
 </map>
