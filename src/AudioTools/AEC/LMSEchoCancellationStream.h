@@ -1,7 +1,6 @@
 #pragma once
 
 #include "AudioTools/CoreAudio/AudioStreams.h"
-#include "AudioTools/CoreAudio/Buffers.h"
 
 namespace audio_tools {
 /**
@@ -21,9 +20,11 @@ namespace audio_tools {
  * - Tiny and simple: O(filter_len) work per sample, no FFT, trivial memory
  *   footprint -- a reasonable fit for small microcontrollers with a short,
  *   simple echo path (e.g. a small speaker directly coupled to a nearby mic).
- * - The delay line is a real sliding window (fixed-size ring buffer that
- *   evicts as it fills), so it keeps adapting indefinitely rather than
- *   stalling after some fixed number of samples.
+ * - The delay line is a real sliding window, so it keeps adapting
+ *   indefinitely rather than stalling after some fixed number of samples.
+ *   It is linear: each sample is stored twice (at head and head + window),
+ *   so the last filter_len + lag samples are always contiguous in memory
+ *   and the filter reads them in place - no copy and no modulo per tap.
  *
  * Weaknesses:
  * - Plain LMS with a fixed step size (mu), not NLMS -- the right mu depends
@@ -51,14 +52,17 @@ template <typename T = int16_t>
    * @param in Reference to the input stream (microphone or audio input)
    * @param lag_samples Number of samples to delay the echo subtraction
    * (default: 0)
-   * @param buffer_size Size of the internal ring buffer (default: 512)
+   * @param buffer_size Not used any more: the delay line always holds
+   * filter_len + lag samples (kept for compatibility)
+   * @param filter_len Length of the adaptive filter (taps)
+   * @param mu Adaptation rate
    */
   LMSEchoCancellationStream(Stream& in, size_t lag_samples = 0, size_t buffer_size = 512,
                    size_t filter_len = 32, float mu = 0.001f)
       : lag(lag_samples),
-        buffer_size(buffer_size),
         filter_len(filter_len),
         adaptation_rate(mu) {
+    (void)buffer_size;
     p_io = &in;
     filter.resize(filter_len, 0.0f);
     reset();
@@ -99,10 +103,14 @@ template <typename T = int16_t>
   }
 
   /**
-   * @brief Set the lag (delay) in samples for echo cancellation.
+   * @brief Set the lag (delay) in samples for echo cancellation. Clears the
+   * delay line (the filter taps are kept).
    * @param lag_samples Number of samples to delay the echo subtraction
    */
-  void setLag(size_t lag_samples) { lag = lag_samples; }
+  void setLag(size_t lag_samples) {
+    lag = lag_samples;
+    resetDelayLine();
+  }
 
   /**
    * @brief Set the adaptation rate (mu) for the LMS algorithm.
@@ -117,20 +125,15 @@ template <typename T = int16_t>
   void setFilterLen(size_t len) {
     filter_len = len;
     filter.resize(filter_len, 0.0f);
-    ref_vec.resize(filter_len, 0);
+    resetDelayLine();
   }
 
   /**
-   * @brief Reset the internal buffer and lag state.
+   * @brief Reset the delay line (to lag samples of silence) and the filter.
    */
   void reset() {
-    ring_buffer.reset();
-    ring_buffer.resize(buffer_size + lag);
-    for (size_t j = 0; j < lag; j++) {
-      ring_buffer.write(0);
-    }
     filter.assign(filter_len, 0.0f);
-    ref_vec.resize(filter_len, 0);
+    resetDelayLine();
   }
 
   /**
@@ -152,53 +155,69 @@ template <typename T = int16_t>
 
  protected:
   Stream* p_io = nullptr;
-  RingBuffer<T> ring_buffer{0};
-  size_t buffer_size;
   size_t lag;  // lag in samples
   // Adaptive filter
   size_t filter_len;
   float adaptation_rate = 0.01f;
   Vector<float> filter;
-  Vector<T> ref_vec;
+  // The delay line: the last window = filter_len + lag playback samples,
+  // each stored at head and head + window, so that line[head ..
+  // head + window - 1] are always the last window samples, oldest first.
+  Vector<T> line;
+  size_t window = 0;
+  size_t head = 0;
+  size_t filled = 0;  // samples in the delay line (at most window)
+
+  /// Clears the delay line: lag samples of silence, as if they were played
+  void resetDelayLine() {
+    window = filter_len + lag;
+    line.resize(2 * window);
+    line.assign(2 * window, 0);
+    head = window > 0 ? lag % window : 0;
+    filled = lag;
+  }
 
   /**
-   * @brief Push a playback (speaker) sample into the delay line, evicting the
-   * oldest sample once the window exceeds filter_len + lag so that the
+   * @brief Push a playback (speaker) sample into the delay line; the oldest
+   * sample drops out once it holds filter_len + lag samples, so that the
    * reference always reflects the most recent playback history.
    */
   void pushPlayback(T sample) {
-    ring_buffer.write(sample);
-    T dummy;
-    while ((size_t)ring_buffer.available() > filter_len + lag) {
-      ring_buffer.read(dummy);
-    }
+    if (window == 0) return;
+    line[head] = sample;
+    line[head + window] = sample;
+    head = head + 1 == window ? 0 : head + 1;
+    if (filled < window) filled++;
   }
 
   /**
    * @brief Estimate and subtract the echo for a single microphone sample,
-   * using the oldest filter_len samples currently buffered (i.e. the
+   * using the oldest filter_len samples of the delay line (i.e. the
    * playback signal delayed by lag samples) as the adaptive filter's
    * reference, then update the filter taps (NLMS-free, plain LMS).
    */
   T filterSample(T mic_sample) {
-    if ((size_t)ring_buffer.available() < filter_len + lag) {
+    if (window == 0 || filled < window) {
       // Not enough playback history buffered yet: pass through unmodified.
       return mic_sample;
     }
 
-    ring_buffer.peekArray(ref_vec.data(), filter_len);
+    const T* ref = line.data() + head;  // oldest first
+    float* w = filter.data();
+    const size_t n = filter_len;
 
     float echo_est = 0.0f;
-    for (size_t k = 0; k < filter_len; ++k) {
-      echo_est += filter[k] * (float)ref_vec[k];
+    for (size_t k = 0; k < n; ++k) {
+      echo_est += w[k] * (float)ref[k];
     }
 
     float mic = (float)mic_sample;
     float error = mic - echo_est;
 
     // LMS update
-    for (size_t k = 0; k < filter_len; ++k) {
-      filter[k] += adaptation_rate * error * (float)ref_vec[k];
+    const float step = adaptation_rate * error;
+    for (size_t k = 0; k < n; ++k) {
+      w[k] += step * (float)ref[k];
     }
 
     return (T)error;
