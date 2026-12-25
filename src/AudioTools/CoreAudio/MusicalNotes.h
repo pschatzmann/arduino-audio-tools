@@ -203,9 +203,9 @@ public:
         return (a / 32.0f) * powf(2.0f, ((x - 9) / 12.0f));
     }
 
-    /// Provide MIDI note for frequency
+    /// Provides the closest MIDI note for frequency
     int frequencyToMidiNote(float freq) const {
-        return logf(freq/440.0f)/logf(2) * 12.0f + 69.0f;
+        return lroundf(logf(freq/440.0f)/logf(2) * 12.0f + 69.0f);
     }
 
     float stkNoteToFrequency(int noteNumber) const {
