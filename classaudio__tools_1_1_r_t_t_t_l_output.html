@@ -376,7 +376,7 @@ class audio_tools::RTTTLOutput&lt; T &gt;</div><p>RTTTL (Ring Tone Text Transfer
 <p>RTTTL semantics implemented:</p><ul>
 <li>Default values parsed from the RTTTL header: duration (d=), octave (o=) and tempo in BPM (b=). Default BPM is 120 if not provided.</li>
 <li>Tempo (bpm) is converted to milliseconds-per-whole-note using <code>ms_per_whole = 240000.0 / bpm</code> (i.e. 60s * 4 * 1000 ms / bpm). The duration field in RTTTL (1,2,4,8,16,...) divides the whole-note length.</li>
-<li>Dotted durations are supported (multiplied by 1.5). Rests ('p' or 'r') are supported and produce silence by setting frequency to 0.0.</li>
+<li>Dotted durations are supported (multiplied by 1.5): the dot can be before or after the octave (c.6 or c6.). Rests ('p' or 'r') are supported and produce silence by setting frequency to 0.0.</li>
 </ul>
 <p>Important implementation notes / expectations:</p><ul>
 <li>The attached <a class="el" href="classaudio__tools_1_1_sound_generator.html">SoundGenerator&lt;T&gt;</a> must implement at least:<ul>

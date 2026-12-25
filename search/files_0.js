@@ -9,7 +9,7 @@ var searchData=
   ['all_2eh_6',['All.h',['../_all_8h.html',1,'']]],
   ['allocator_2eh_7',['Allocator.h',['../_allocator_8h.html',1,'']]],
   ['analogaudioarduino_2eh_8',['AnalogAudioArduino.h',['../_analog_audio_arduino_8h.html',1,'']]],
-  ['analogaudiostream_2eh_9',['analogaudiostream.h',['../_analog_audio_stream_8h.html',1,'(Global Namespace)'],['../_audio_analog_2_analog_audio_stream_8h.html',1,'(Global Namespace)']]],
+  ['analogaudiostream_2eh_9',['analogaudiostream.h',['../_audio_analog_2_analog_audio_stream_8h.html',1,'(Global Namespace)'],['../_analog_audio_stream_8h.html',1,'(Global Namespace)']]],
   ['analogconfig_2eh_10',['AnalogConfig.h',['../_analog_config_8h.html',1,'']]],
   ['analogconfigesp32_2eh_11',['AnalogConfigESP32.h',['../_analog_config_e_s_p32_8h.html',1,'']]],
   ['analogconfigesp32v1_2eh_12',['AnalogConfigESP32V1.h',['../_analog_config_e_s_p32_v1_8h.html',1,'']]],
