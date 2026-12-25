@@ -302,7 +302,11 @@ class I2SCodecStream : public AudioStream, public VolumeSupport {
       cfg.pin_bck = i2s_pins.bck;
       cfg.pin_mck = i2s_pins.mclk;
       cfg.pin_ws = i2s_pins.ws;
-      cfg.port_no = i2s_pins.port;
+#if defined(ESP32)
+      // use the port from the board definition; 0 is the default, so keep
+      // any port_no that was defined by the user
+      if (i2s_pins.port != 0) cfg.port_no = i2s_pins.port;
+#endif
       switch (cfg.rx_tx_mode) {
         case RX_MODE:
           cfg.pin_data = i2s_pins.data_in;
