@@ -49,12 +49,18 @@ namespace audio_tools {
  *   or rejecting `b=0` RTTTL if that is undesired.
  *
  * Edge cases & behavior:
- * - Partial RTTTL inputs: `write()` appends to an internal ring buffer and
- *   parsing continues as bytes arrive. The parser expects the standard
- *   RTTTL format: "name:defaults:notes" and will parse title and defaults on
- *   first `write()` after `begin()`.
+ * - The parser expects the standard RTTTL format: "name:defaults:notes" and
+ *   will parse title and defaults on first `write()` after `begin()`.
+ * - Partial RTTTL inputs: by default each `write(data, len)` must contain
+ *   complete notes (and the complete header), so that the last note can be
+ *   played immediately. If the text is split at arbitrary positions (e.g. when
+ *   it is copied from a file) call `setStreaming(true)`: then a note is played
+ *   when the following separator arrives; call `flush()` or `end()` to play the
+ *   last one. Single characters written with `write(ch)` always work this way.
+ * - A duration of 0 is invalid and replaced by the default duration.
+ * - Unknown settings in the defaults section (e.g. s=, l=) are ignored.
  * - Unknown note letters are skipped.
- * - Accidentals (#) that bump past B roll the octave up by one.
+ * - Accidentals (#) that bump past B roll the octave of this note up by one.
  *
  * Example RTTTL string:
  *   "Entertainer:d=4,o=5,b=120:8d6,8d6,8d6"
@@ -148,8 +154,20 @@ class RTTTLOutput : public AudioOutput {
       p_generator->begin(audioInfo());
     }
     is_start = true;
+    clear_pending();
     return true;
   }
+
+  /// Plays the last pending note and ends the processing
+  void end() override {
+    flush();
+    AudioOutput::end();
+  }
+
+  /// Activates the support for text that is split at arbitrary positions: a
+  /// note is only played when it is complete, i.e. when the next separator has
+  /// been received or when flush() or end() is called (default: false)
+  void setStreaming(bool active) { is_streaming = active; }
 
   /// Returns the parsed title of the RTTTL
   /// ringtone
@@ -169,24 +187,38 @@ class RTTTLOutput : public AudioOutput {
 
   /// Writes RTTTL data to the parser and plays the notes
   size_t write(const uint8_t* data, size_t len) override {
-    LOGD("write: %d", len);
-    ring_buffer.resize(len);
-    ring_buffer.reset();
-    ring_buffer.writeArray(const_cast<uint8_t*>(data), len);
-    // If we haven't started yet and we find a ':', we need to call begin()
-    if (!is_start && find_byte(data, len, ':') >= 0) {
-      LOGI("found ':' - resetting parser state by calling begin()");
-      begin();
+    LOGD("write: %d", (int)len);
+    if (is_streaming) {
+      for (size_t j = 0; j < len; j++) write(data[j]);
+      return len;
     }
-    // start parsing of new rtttl string
-    if (is_start) {
-      // parse rtttl string
-      parse_title();
-      parse_defaults();
-      is_start = false;
+    if (m_pending.length() > 0) {
+      // complete the text which was provided as single characters
+      for (size_t j = 0; j < len; j++) add_pending(data[j]);
+      flush();
+      return len;
     }
-    parse_notes();
+    parse(data, len);
     return len;
+  }
+
+  /// Writes a single character: the note is played when it is complete
+  size_t write(uint8_t ch) override {
+    add_pending(ch);
+    // the header is complete with the second ':', a note with a separator
+    bool is_header = is_start || m_pending_colons > 0;
+    bool is_complete =
+        is_header ? m_pending_colons >= 2 : (ch == ',' || isspace(ch));
+    // limit the memory if the data is not valid RTTTL
+    if (is_complete || m_pending.length() >= max_pending) flush();
+    return 1;
+  }
+
+  /// Plays the pending note, without waiting for a separator
+  void flush() override {
+    if (m_pending.length() == 0) return;
+    parse((const uint8_t*)m_pending.c_str(), m_pending.length());
+    clear_pending();
   }
 
   /// Set an optional callback to be invoked for
@@ -233,6 +265,42 @@ class RTTTLOutput : public AudioOutput {
   uint8_t m_ramp_upPercent = 20;
   uint8_t m_ramp_downPercent = 30;
   void (*noteCallback)(float, int, int, void*) = nullptr;
+  static constexpr int max_pending = 256;
+  bool is_streaming = false;
+  Str m_pending{40};
+  int m_pending_colons = 0;
+
+  void add_pending(uint8_t ch) {
+    if (ch == 0) return;
+    m_pending += (char)ch;
+    if (ch == ':') m_pending_colons++;
+  }
+
+  void clear_pending() {
+    m_pending = "";
+    m_pending_colons = 0;
+  }
+
+  /// Parses the text and plays the notes
+  void parse(const uint8_t* data, size_t len) {
+    if (len == 0) return;
+    ring_buffer.resize(len);
+    ring_buffer.reset();
+    ring_buffer.writeArray(data, len);
+    // If we haven't started yet and we find a ':', we need to call begin()
+    if (!is_start && find_byte(data, len, ':') >= 0) {
+      LOGI("found ':' - resetting parser state by calling begin()");
+      begin();
+    }
+    // start parsing of new rtttl string
+    if (is_start) {
+      // parse rtttl string
+      parse_title();
+      parse_defaults();
+      is_start = false;
+    }
+    parse_notes();
+  }
 
   int find_byte(const uint8_t* haystack, size_t haystack_len, uint8_t needle) {
     for (size_t i = 0; i < haystack_len; i++) {
@@ -286,11 +354,16 @@ class RTTTLOutput : public AudioOutput {
   int parse_num() {
     int val = 0;
     do {
-      val *= 10;
-      val += m_actual - '0';
+      // ignore further digits to prevent an overflow
+      if (val < 100000) val = val * 10 + (m_actual - '0');
     } while (isdigit(next_char()));
 
     return val;
+  }
+
+  /// 0 is not a valid duration: we keep the actual value
+  void set_default_duration(int duration) {
+    if (duration > 0) m_duration = duration;
   }
 
   void parse_defaults() {
@@ -305,12 +378,16 @@ class RTTTLOutput : public AudioOutput {
             LOGI("default octave: %d", m_octave);
             break;
           case 'd':
-            m_duration = parse_num();
+            set_default_duration(parse_num());
             LOGI("default duration: %d", m_duration);
             break;
           case 'b':
             m_bpm = parse_num();
             LOGI("default bpm: %d", m_bpm);
+            break;
+          default:
+            // unknown setting: skip the value
+            parse_num();
             break;
         }
         continue;
@@ -318,7 +395,7 @@ class RTTTLOutput : public AudioOutput {
         id = m_actual;
       }
       next_char();
-    } while (':' != m_actual);
+    } while (m_actual != ':' && m_actual != 0);
 
     if (m_bpm != 0)
       m_msec_semi = 240000.0 / m_bpm;
@@ -352,6 +429,8 @@ class RTTTLOutput : public AudioOutput {
       if (isdigit(m_actual)) {
         duration = parse_num();
         if (m_actual == 0) break;
+        // 0 is not a valid duration
+        if (duration == 0) duration = m_duration;
       }
 
       // note letter or rest
@@ -404,11 +483,12 @@ class RTTTLOutput : public AudioOutput {
 
       // accidental
       int semitone = (int)noteEnum;
+      int octave_offset = 0;
       if (m_actual == '#') {
         semitone++;
         if (semitone > 11) {
           semitone = 0;
-          m_octave += 1;
+          octave_offset = 1;  // b# is the c of the next octave
         }
         noteEnum = (MusicalNotes::MusicalNotesEnum)semitone;
         next_char();
@@ -428,6 +508,8 @@ class RTTTLOutput : public AudioOutput {
         next_char();
       }
 
+      octave += octave_offset;
+
       // the specification has the dot after the octave (c6.)
       if (m_actual == '.') {
         mult_duration = 1.5;
@@ -437,7 +519,8 @@ class RTTTLOutput : public AudioOutput {
       float freq = m_notes.frequency(noteEnum, (uint8_t)octave);
       freq = transpose(freq, m_tranpose_octaves);
       int msec = (int)((m_msec_semi / duration) * mult_duration);
-      int midi = m_notes.frequencyToMidiNote(freq);
+      // the frequency is 0 if the octave is not supported
+      int midi = freq > 0.0f ? m_notes.frequencyToMidiNote(freq) : -1;
       play_note(freq, msec, midi);
     }
   }
