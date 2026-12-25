@@ -32,8 +32,9 @@ namespace audio_tools {
  * - Tempo (bpm) is converted to milliseconds-per-whole-note using
  *   `ms_per_whole = 240000.0 / bpm` (i.e. 60s * 4 * 1000 ms / bpm). The
  *   duration field in RTTTL (1,2,4,8,16,...) divides the whole-note length.
- * - Dotted durations are supported (multiplied by 1.5). Rests ('p' or 'r')
- *   are supported and produce silence by setting frequency to 0.0.
+ * - Dotted durations are supported (multiplied by 1.5): the dot can be before
+ *   or after the octave (c.6 or c6.). Rests ('p' or 'r') are supported and
+ *   produce silence by setting frequency to 0.0.
  *
  * Important implementation notes / expectations:
  * - The attached SoundGenerator<T> must implement at least:
@@ -338,12 +339,6 @@ class RTTTLOutput : public AudioOutput {
     // If m_actual is 0 but there is data in the buffer, advance to next char
     if (m_actual == 0 && ring_buffer.available() > 0) next_char();
 
-    bool last_note_is_valid = false;
-    float last_mult_duration = 1.0;
-    int last_octave = 0;
-    int last_duration = 0;
-    MusicalNotes::MusicalNotesEnum last_noteEnum = MusicalNotes::C;
-
     while (m_actual != 0) {
       // skip separators
       while (m_actual == ' ' || m_actual == ',') {
@@ -358,7 +353,6 @@ class RTTTLOutput : public AudioOutput {
         duration = parse_num();
         if (m_actual == 0) break;
       }
-      last_duration = duration;
 
       // note letter or rest
       char name = m_actual;
@@ -371,7 +365,6 @@ class RTTTLOutput : public AudioOutput {
         }
         int msec = (int)((m_msec_semi / duration) * mult);
         play_note(0.0f, msec, -1);
-        last_note_is_valid = false;
         continue;
       }
 
@@ -402,19 +395,12 @@ class RTTTLOutput : public AudioOutput {
           break;
         default:
           next_char();
-          last_note_is_valid = false;
           continue;
       }
-      last_noteEnum = noteEnum;
 
       // advance to next char to inspect
       // accidental/octave/dot
-      if (next_char() == 0) {
-        last_note_is_valid = true;
-        last_octave = m_octave;
-        last_mult_duration = 1.0;
-        break;
-      }
+      next_char();
 
       // accidental
       int semitone = (int)noteEnum;
@@ -425,51 +411,32 @@ class RTTTLOutput : public AudioOutput {
           m_octave += 1;
         }
         noteEnum = (MusicalNotes::MusicalNotesEnum)semitone;
-        if (next_char() == 0) {
-          last_note_is_valid = true;
-          last_octave = m_octave;
-          last_mult_duration = 1.0;
-          break;
-        }
+        next_char();
+      }
+
+      // dotted duration: most ringtones have the dot before the octave (c.6)
+      float mult_duration = 1.0;
+      if (m_actual == '.') {
+        mult_duration = 1.5;
+        next_char();
       }
 
       // octave
       int octave = m_octave;
       if (m_actual >= '0' && m_actual <= '9') {
         octave = m_actual - '0';
-        if (next_char() == 0) {
-          last_note_is_valid = true;
-          last_octave = octave;
-          last_mult_duration = 1.0;
-          break;
-        }
+        next_char();
       }
 
-      // dotted duration
-      float mult_duration = 1.0;
+      // the specification has the dot after the octave (c6.)
       if (m_actual == '.') {
         mult_duration = 1.5;
-        if (next_char() == 0) {
-          last_note_is_valid = true;
-          last_octave = octave;
-          last_mult_duration = mult_duration;
-          break;
-        }
+        next_char();
       }
 
       float freq = m_notes.frequency(noteEnum, (uint8_t)octave);
       freq = transpose(freq, m_tranpose_octaves);
       int msec = (int)((m_msec_semi / duration) * mult_duration);
-      int midi = m_notes.frequencyToMidiNote(freq);
-      play_note(freq, msec, midi);
-      last_note_is_valid = false;
-    }
-
-    // If a note is pending at the end, play it
-    if (last_note_is_valid) {
-      float freq = m_notes.frequency(last_noteEnum, (uint8_t)last_octave);
-      freq = transpose(freq, m_tranpose_octaves);
-      int msec = (int)((m_msec_semi / last_duration) * last_mult_duration);
       int midi = m_notes.frequencyToMidiNote(freq);
       play_note(freq, msec, midi);
     }
