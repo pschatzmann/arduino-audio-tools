@@ -41,7 +41,9 @@ class AudioOutput : public Print,
   // as virtual
   virtual void flush() PRINT_FLUSH_OVERRIDE {
     if (tmp.available() > 0) {
-      write((const uint8_t *)tmp.address(), tmp.available());
+      size_t written = write((const uint8_t *)tmp.address(), tmp.available());
+      // keep only the data which was not accepted
+      tmp.clearArray(written);
     }
   }
 

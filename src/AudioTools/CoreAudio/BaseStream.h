@@ -57,8 +57,14 @@ class BaseStream : public Stream {
   virtual int availableForWrite() override { return DEFAULT_BUFFER_SIZE; }
 
   virtual void flush() override {
-    if (tmp_out.available() > 0) {
-      write((const uint8_t *)tmp_out.address(), tmp_out.available());
+    size_t len = tmp_out.available();
+    if (len > 0) {
+      uint8_t *data = tmp_out.address();
+      size_t written = write((const uint8_t *)data, len);
+      // keep only the data which was not accepted: moved to the beginning, so
+      // that address() stays valid
+      tmp_out.reset();
+      for (size_t j = written; j < len; j++) tmp_out.write(data[j]);
     }
   }
 
