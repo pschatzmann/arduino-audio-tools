@@ -25,7 +25,7 @@ namespace audio_tools {
  * esp_h264_p4::H264EncoderP4 (https://github.com/pschatzmann/codec-h264-ESP32P4),
  * which drives ESP32-P4's dedicated H.264 hardware encoder block - the
  * ESP32-P4-specific counterpart of H264Encoder (CodecH264.h, the portable
- * TinyH264-based software encoder) and a hardware-backed sibling of
+ * TinyH264-based encoder) and a hardware-backed sibling of
  * H264EncoderESP32S3 (whose wrapped esp_h264::H264Encoder is software-only,
  * since the S3 has no H.264 hardware block).
  *

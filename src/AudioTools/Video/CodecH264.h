@@ -297,6 +297,10 @@ class H264Decoder : public VideoDecoder, public VideoInfoSource {
  * Use setBitstreamBufferSize() to pre-size it (e.g. to avoid the first
  * frame paying for a grow-and-retry).
  *
+ * On an ESP32-P4 the hardware encoder is used if a fixed quality is set with
+ * setQp(). It has no rate control, so with setTargetBitrate() alone the
+ * software encoder is used. driver().setUseHardware(false) always selects the
+ * software encoder.
  *
  * @ingroup h264
  * @ingroup encoder
