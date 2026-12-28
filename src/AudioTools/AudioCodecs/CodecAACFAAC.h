@@ -3,6 +3,10 @@
 #include "AudioTools/AudioCodecs/AudioCodecsBase.h"
 #include "faac.h"
 
+#if !defined(FAAC_VERSION_HEX) || FAAC_VERSION_HEX < 0x030100
+#error "AACEncoderFAAC needs codec-faac based on faac 3.1 or later"
+#endif
+
 // Default total bitrate in bps for 16 bit stereo @ 44100 Hz; scaled by
 // sample rate and channel count when the bitrate is not set via setBitrate().
 #ifndef FAAC_DEFAULT_BITRATE
@@ -20,6 +24,9 @@ namespace audio_tools {
  * automatically. By default ADTS is generated: if you want raw AAC frames call
  * setAdts(false) and use getAudioSpecificConfig() to get the ASC.
  * Only 16 bit PCM input is supported.
+ *
+ * The encoder needs about 9 kByte of stack: on an ESP32 call e.g.
+ * SET_LOOP_TASK_STACK_SIZE(16 * 1024);
  * @ingroup codecs
  * @ingroup encoder
  * @author Phil Schatzmann
@@ -37,19 +44,20 @@ class AACEncoderFAAC : public AudioEncoder {
   void setOutput(Print &out_stream) override { p_print = &out_stream; }
 
   /// Defines the total target bitrate in bps (for all channels). If not
-  /// called, the bitrate is derived from FAAC_DEFAULT_BITRATE.
+  /// called, the bitrate is derived from FAAC_DEFAULT_BITRATE. It is not used
+  /// for VBR.
   void setBitrate(uint32_t bps) { bitrate = bps; }
 
-  /// Defines the quantizer quality (1..5000) for VBR: it is only used if the
-  /// bitrate is 0
+  /// Defines the quantizer quality (1..5000) for VBR (default 100): it is only
+  /// used if the rate control is FAAC_RC_VBR or if the bitrate is set to 0
   void setQuality(uint32_t quality) { quant_quality = quality; }
 
-  /// Defines the object type: FAAC_OBJ_AUTO, FAAC_OBJ_LOW (default) or
-  /// FAAC_OBJ_HE_AAC_V1
+  /// Defines the object type: FAAC_OBJ_AUTO, FAAC_OBJ_LC (default),
+  /// FAAC_OBJ_HE_AAC_V1 or FAAC_OBJ_HE_AAC_V2 (if activated in codec-faac)
   void setObjectType(faac_object_type type) { object_type = type; }
 
-  /// Defines the rate control: FAAC_RC_AUTO (default), FAAC_RC_VBR,
-  /// FAAC_RC_ABR or FAAC_RC_CBR
+  /// Defines the rate control: FAAC_RC_ABR (default), FAAC_RC_CBR or
+  /// FAAC_RC_VBR
   void setRateControl(faac_rate_control rc) { rate_control = rc; }
 
   /// Defines if ADTS headers are generated (default true)
@@ -75,17 +83,21 @@ class AACEncoderFAAC : public AudioEncoder {
     faac_params params;
     faac_params_init(&params, sizeof(params));
     params.sample_rate = info.sample_rate;
-    params.num_channels = info.channels;
+    params.channels = info.channels;
     params.object_type = object_type;
-    params.mpeg_version = FAAC_MPEG4;
     params.input_format = FAAC_INPUT_16BIT;
-    params.output_format = use_adts ? FAAC_STREAM_ADTS : FAAC_STREAM_RAW;
-    params.rate_control = rate_control;
-    params.quant_quality = quant_quality;
-    // faac expects the bitrate per channel
-    uint32_t total_bps =
-        bitrate == (uint32_t)-1 ? defaultBitrate(info) : bitrate;
-    params.bit_rate = info.channels > 0 ? total_bps / info.channels : 0;
+    params.stream_format = use_adts ? FAAC_STREAM_ADTS : FAAC_STREAM_RAW;
+    // faac rejects a bitrate for VBR and a quality for ABR and CBR
+    if (rate_control == FAAC_RC_VBR || (bitrate == 0 && quant_quality > 0)) {
+      params.rate_control = FAAC_RC_VBR;
+      params.quality = quant_quality > 0 ? quant_quality : 100;
+      params.bit_rate = 0;
+    } else {
+      params.rate_control = rate_control;
+      params.quality = 0;
+      params.bit_rate =
+          bitrate == (uint32_t)-1 ? defaultBitrate(info) : bitrate;
+    }
 
     faac_status rc = faac_encoder_open(&params, &enc);
     if (rc != FAAC_OK) {
@@ -104,8 +116,8 @@ class AACEncoderFAAC : public AudioEncoder {
     LOGI("frame_samples: %d, max_output_bytes: %d",
          (int)enc_info.frame_samples, (int)enc_info.max_output_bytes);
 
-    frame_samples = enc_info.frame_samples * info.channels;
-    pcm_buffer.resize(frame_samples);
+    pcm_buffer.resize(enc_info.frame_samples * info.channels);
+    pcm_size = pcm_buffer.size() * sizeof(int16_t);
     out_buffer.resize(enc_info.max_output_bytes);
     pcm_pos = 0;
     return true;
@@ -117,7 +129,7 @@ class AACEncoderFAAC : public AudioEncoder {
     TRACEI();
     // encode the final partial frame
     if (pcm_pos > 0) {
-      encode(pcm_buffer.data(), pcm_pos);
+      encode(pcm_buffer.data(), pcm_pos / sizeof(int16_t));
       pcm_pos = 0;
     }
     // drain the encoder
@@ -131,12 +143,15 @@ class AACEncoderFAAC : public AudioEncoder {
 
   size_t write(const uint8_t *data, size_t len) override {
     if (enc == nullptr || data == nullptr) return 0;
-    const int16_t *samples = (const int16_t *)data;
-    size_t sample_count = len / sizeof(int16_t);
-    for (size_t j = 0; j < sample_count; j++) {
-      pcm_buffer[pcm_pos++] = samples[j];
-      if (pcm_pos >= frame_samples) {
-        encode(pcm_buffer.data(), pcm_pos);
+    // copy bytes: data might not be aligned or end with an incomplete sample
+    size_t processed = 0;
+    while (processed < len) {
+      size_t n = min(len - processed, pcm_size - pcm_pos);
+      memcpy((uint8_t *)pcm_buffer.data() + pcm_pos, data + processed, n);
+      pcm_pos += n;
+      processed += n;
+      if (pcm_pos >= pcm_size) {
+        encode(pcm_buffer.data(), pcm_buffer.size());
         pcm_pos = 0;
       }
     }
@@ -166,12 +181,12 @@ class AACEncoderFAAC : public AudioEncoder {
   Print *p_print = nullptr;
   Vector<int16_t> pcm_buffer{0};
   Vector<uint8_t> out_buffer{0};
-  size_t frame_samples = 0;
-  size_t pcm_pos = 0;
+  size_t pcm_size = 0;  // size of pcm_buffer in bytes
+  size_t pcm_pos = 0;   // filled bytes in pcm_buffer
   uint32_t bitrate = (uint32_t)-1;
   uint32_t quant_quality = 0;
-  faac_object_type object_type = FAAC_OBJ_LOW;
-  faac_rate_control rate_control = FAAC_RC_AUTO;
+  faac_object_type object_type = FAAC_OBJ_LC;
+  faac_rate_control rate_control = FAAC_RC_ABR;
   bool use_adts = true;
 
   /// Scales FAAC_DEFAULT_BITRATE (defined for stereo @ 44100 Hz) by sample

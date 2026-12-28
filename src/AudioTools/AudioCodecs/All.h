@@ -28,6 +28,7 @@
 //#include "AudioTools/AudioCodecs/CodecAACFAAD.h"
 #include "AudioTools/AudioCodecs/CodecAACFAAC.h"
 #include "AudioTools/AudioCodecs/CodecAACFAAD2.h"
+#include "AudioTools/AudioCodecs/CodecAACFAAD3.h"
 #include "AudioTools/AudioCodecs/CodecAPTX.h"
 #include "AudioTools/AudioCodecs/CodecATRAC.h"
 #include "AudioTools/AudioCodecs/ContainerATRAC.h"

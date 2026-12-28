@@ -25,7 +25,7 @@
 #undef AudioSpecificConfig
 
 #ifndef FAAD2_INPUT_BUFFER_SIZE
-#define FAAD2_INPUT_BUFFER_SIZE 1024 * 2
+#define FAAD2_INPUT_BUFFER_SIZE (1024 * 2)
 #endif
 
 // to prevent Decoding error: Maximum number of bitstream elements exceeded
@@ -80,6 +80,8 @@ class AACDecoderFAAD2 : public AudioDecoder {
     // Set the new configuration
     if (!NeAACDecSetConfiguration(hAac, conf)) {
       LOGE("NeAACDecSetConfiguration");
+      NeAACDecClose(hAac);
+      hAac = nullptr;
       return false;
     }
 
@@ -145,6 +147,15 @@ class AACDecoderFAAD2 : public AudioDecoder {
   SingleBuffer<uint8_t> input_buffer{0};
   bool is_init = false;
 
+  /// Provides the length of the ADTS frame at the start of the input buffer or 0
+  /// if there is no ADTS header
+  int adtsFrameLength() {
+    if (input_buffer.available() < 7) return 0;
+    const uint8_t *data = input_buffer.data();
+    if (data[0] != 0xFF || (data[1] & 0xF6) != 0xF0) return 0;
+    return ((data[3] & 0x03) << 11) | (data[4] << 3) | (data[5] >> 5);
+  }
+
   bool init(uint8_t *data, size_t len) {
     TRACEI();
     unsigned long samplerate = info.sample_rate;
@@ -159,8 +170,8 @@ class AACDecoderFAAD2 : public AudioDecoder {
     if (consumed > 0) {
       input_buffer.clearArray(consumed);
     }
-    info.sample_rate = samplerate;
-    info.channels = channels;
+    // info is updated in decode(), so that the change is also notified
+    LOGI("sample rate: %d, channels: %d", (int)samplerate, (int)channels);
     is_init = true;
     return true;
   }
@@ -176,6 +187,13 @@ class AACDecoderFAAD2 : public AudioDecoder {
         // drop the data so that we can retry with the next bytes
         input_buffer.clearArray(1);
         continue;
+      }
+
+      // wait for the complete frame: decoding a partial frame gives errors
+      int frame_len = adtsFrameLength();
+      if (frame_len > input_buffer.available() &&
+          frame_len <= (int)input_buffer.size()) {
+        break;
       }
 
       int eff_len = input_buffer.available();
@@ -206,7 +224,8 @@ class AACDecoderFAAD2 : public AudioDecoder {
       }
 
       size_t bytes = hInfo.samples * sizeof(int16_t);
-      size_t len = p_print->write(sample_buffer, bytes);
+      size_t len =
+          p_print != nullptr ? p_print->write(sample_buffer, bytes) : 0;
       if (len != bytes) {
         TRACEE();
       }

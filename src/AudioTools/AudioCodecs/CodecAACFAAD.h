@@ -1,6 +1,5 @@
 #pragma once
 
-// #include "Stream.h"
 #include "AudioTools/AudioCodecs/AudioCodecsBase.h"
 #include "faad.h"
 
@@ -24,7 +23,7 @@
 #undef LATM
 
 #ifndef FAAD_INPUT_BUFFER_SIZE
-#define FAAD_INPUT_BUFFER_SIZE 1024*2
+#define FAAD_INPUT_BUFFER_SIZE (1024 * 2)
 #endif
 
 // to prevent Decoding error: Maximum number of bitstream elements exceeded
@@ -57,142 +56,164 @@ class AACDecoderFAAD : public AudioDecoder {
   const char *mime() override { return "audio/aac"; }
 
   /// Starts the processing
-  bool begin() {
+  bool begin() override {
     TRACED();
-
-    unsigned long cap = NeAACDecGetCapabilities();
-    // Check if decoder has the needed capabilities
-
-    if (!cap & FIXED_POINT_CAP) {
-      LOGE("Fixed Point");
-      return false;
-    }
+    end();
 
     // Open the library
     hAac = NeAACDecOpen();
+    if (hAac == nullptr) {
+      LOGE("NeAACDecOpen");
+      return false;
+    }
 
-    // // Get the current config
+    // Get the current config and adjust it
     conf = NeAACDecGetCurrentConfiguration(hAac);
-
-    // // If needed change some of the values in conf
     conf->outputFormat = FAAD_FMT_16BIT;
-    //conf->defObjectType = LC;
     conf->defSampleRate = info.sample_rate;
-    conf->downMatrix = true; // 5.1 channel downmatrixed to 2 channel
+    conf->downMatrix = true;  // 5.1 channel downmatrixed to 2 channel
     conf->useOldADTSFormat = false;
     conf->dontUpSampleImplicitSBR = false;
 
     // Set the new configuration
     if (!NeAACDecSetConfiguration(hAac, conf)) {
       LOGE("NeAACDecSetConfiguration");
+      NeAACDecClose(hAac);
+      hAac = nullptr;
       return false;
     }
 
     // setup input buffer
-    if (input_buffer.size() != buffer_size_input){
+    if (input_buffer.size() != buffer_size_input) {
       input_buffer.resize(buffer_size_input);
     }
+    input_buffer.reset();
     is_init = false;
     return true;
   }
 
   /// Releases the reserved memory
-  virtual void end() {
+  void end() override {
     TRACED();
-    flush();
     if (hAac != nullptr) {
+      flush();
       NeAACDecClose(hAac);
       hAac = nullptr;
     }
   }
 
   /// Write AAC data to decoder
-  size_t write(const uint8_t *data, size_t len) {
-    // Write supplied data to input buffer
-    size_t result = input_buffer.writeArray((uint8_t *)data, len);
-    // Decode from input buffer
-    decode(underflow_limit);
-
+  size_t write(const uint8_t *data, size_t len) override {
+    if (hAac == nullptr) return 0;
+    size_t result = 0;
+    while (result < len) {
+      // Write supplied data to input buffer
+      size_t written =
+          input_buffer.writeArray((uint8_t *)data + result, len - result);
+      result += written;
+      // Decode from input buffer
+      decode(underflow_limit);
+      // decoder is stuck: avoid an endless loop
+      if (written == 0 && input_buffer.availableForWrite() == 0) {
+        LOGE("Input buffer full: discarding data");
+        input_buffer.reset();
+      }
+    }
     return result;
   }
 
-  void flush() {
-    decode(0);
-  }
+  /// Decodes all remaining data in the input buffer
+  void flush() { decode(0); }
 
   /// Defines the input buffer size
-  void setInputBufferSize(int len){
-    buffer_size_input = len;
-  }
+  void setInputBufferSize(int len) { buffer_size_input = len; }
 
-  /// Defines the min number of bytes that are submitted to the decoder 
-  void setUnderflowLimit(int len){
-    underflow_limit = len;
-  }
+  /// Defines the min number of bytes that are submitted to the decoder
+  void setUnderflowLimit(int len) { underflow_limit = len; }
+
+  /// Provides access to the faad decoder handle
+  NeAACDecHandle driver() { return hAac; }
 
   /// checks if the class is active
-  virtual operator bool() { return hAac != nullptr; }
+  operator bool() override { return hAac != nullptr; }
 
  protected:
   int buffer_size_input = FAAD_INPUT_BUFFER_SIZE;
   int underflow_limit = FAAD_UNDERFLOW_LIMIT;
   NeAACDecHandle hAac = nullptr;
-  NeAACDecConfigurationPtr conf;
+  NeAACDecConfigurationPtr conf = nullptr;
   SingleBuffer<uint8_t> input_buffer{0};
   bool is_init = false;
 
-  void init(uint8_t *data, size_t len) {
+  /// Provides the length of the ADTS frame at the start of the input buffer or 0
+  /// if there is no ADTS header
+  int adtsFrameLength() {
+    if (input_buffer.available() < 7) return 0;
+    const uint8_t *data = input_buffer.data();
+    if (data[0] != 0xFF || (data[1] & 0xF6) != 0xF0) return 0;
+    return ((data[3] & 0x03) << 11) | (data[4] << 3) | (data[5] >> 5);
+  }
+
+  bool init(uint8_t *data, size_t len) {
     TRACEI();
-    // Initialise the library using one of the initialization functions
     unsigned long samplerate = info.sample_rate;
     unsigned char channels = info.channels;
 
-    if (NeAACDecInit(hAac, data, len, &samplerate, &channels)==-1) {
+    long consumed = NeAACDecInit(hAac, data, len, &samplerate, &channels);
+    if (consumed < 0) {
       LOGE("NeAACDecInit");
+      return false;
     }
-    info.sample_rate = samplerate;
-    info.channels = channels;
+    // skip any data before the first frame
+    if (consumed > 0) {
+      input_buffer.clearArray(consumed);
+    }
+    // info is updated in decode(), so that the change is also notified
+    LOGI("sample rate: %d, channels: %d", (int)samplerate, (int)channels);
     is_init = true;
+    return true;
   }
 
   void decode(int minBufferSize) {
     TRACED();
+    if (hAac == nullptr) return;
     NeAACDecFrameInfo hInfo;
 
-    // decode until we do not conume any bytes
-    while (input_buffer.available()>minBufferSize) {
-      int eff_len = input_buffer.available();
-
-      if (!is_init) {
-        init(input_buffer.data(), eff_len);
+    // decode until we do not consume any bytes
+    while (input_buffer.available() > minBufferSize) {
+      if (!is_init && !init(input_buffer.data(), input_buffer.available())) {
+        // drop the data so that we can retry with the next bytes
+        input_buffer.clearArray(1);
+        continue;
       }
 
-      uint8_t *sample_buffer=(uint8_t *)NeAACDecDecode(hAac, &hInfo, input_buffer.address(), eff_len);
-
-      LOGD("bytesconsumed: %d of %d", (int)hInfo.bytesconsumed, (int)eff_len);
-      if (hInfo.error != 0) {
-        LOGW("Decoding error: %s", NeAACDecGetErrorMessage(hInfo.error));
-      } 
-      
-      if (hInfo.bytesconsumed == 0 ) {
+      // wait for the complete frame: decoding a partial frame gives errors
+      int frame_len = adtsFrameLength();
+      if (frame_len > input_buffer.available() &&
+          frame_len <= (int)input_buffer.size()) {
         break;
       }
 
-      LOGD("Decoded %lu samples", hInfo.samples);
-      LOGD("  bytesconsumed: %lu", hInfo.bytesconsumed);
-      LOGD("  channels: %d", hInfo.channels);
-      LOGD("  samplerate: %lu", hInfo.samplerate);
-      LOGD("  sbr: %u", hInfo.sbr);
-      LOGD("  object_type: %u", hInfo.object_type);
-      LOGD("  header_type: %u", hInfo.header_type);
-      LOGD("  num_front_channels: %u", hInfo.num_front_channels);
-      LOGD("  num_side_channels: %u", hInfo.num_side_channels);
-      LOGD("  num_back_channels: %u", hInfo.num_back_channels);
-      LOGD("  num_lfe_channels: %u", hInfo.num_lfe_channels);
-      LOGD("  ps: %u", hInfo.ps);
+      int eff_len = input_buffer.available();
+      if (eff_len <= 0) break;
+      uint8_t *sample_buffer = (uint8_t *)NeAACDecDecode(
+          hAac, &hInfo, input_buffer.data(), eff_len);
+
+      LOGD("bytesconsumed: %d of %d", (int)hInfo.bytesconsumed, eff_len);
+      if (hInfo.error != 0) {
+        LOGW("Decoding error: %s", NeAACDecGetErrorMessage(hInfo.error));
+      }
+
+      if (hInfo.bytesconsumed == 0) {
+        break;
+      }
 
       // removed consumed data
       input_buffer.clearArray(hInfo.bytesconsumed);
+
+      if (hInfo.error != 0 || sample_buffer == nullptr || hInfo.samples == 0) {
+        continue;
+      }
 
       // check for changes in config
       AudioInfo tmp{(sample_rate_t)hInfo.samplerate, hInfo.channels, 16};
@@ -200,8 +221,9 @@ class AACDecoderFAAD : public AudioDecoder {
         setAudioInfo(tmp);
       }
 
-      int bytes = hInfo.samples * sizeof(int16_t);
-      size_t len = p_print->write(sample_buffer, bytes);
+      size_t bytes = hInfo.samples * sizeof(int16_t);
+      size_t len =
+          p_print != nullptr ? p_print->write(sample_buffer, bytes) : 0;
       if (len != bytes) {
         TRACEE();
       }

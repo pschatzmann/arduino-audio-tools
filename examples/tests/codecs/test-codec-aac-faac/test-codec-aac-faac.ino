@@ -2,6 +2,10 @@
 #include "AudioTools.h"
 #include "AudioTools/AudioCodecs/CodecAACFAAC.h"
 
+#ifdef ESP32
+SET_LOOP_TASK_STACK_SIZE(16 * 1024);
+#endif
+
 // test case for sine -> aac encoder -> hex output
 AudioInfo info(44100,2,16);
 AACEncoderFAAC faac;
