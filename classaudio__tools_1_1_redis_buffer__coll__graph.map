@@ -1,31 +1,42 @@
 <map id="RedisBuffer&lt; T &gt;" name="RedisBuffer&lt; T &gt;">
-<area shape="rect" id="Node000001" title="Buffer implementation that stores and retrieves data from a Redis server using the Arduino Client." alt="" coords="239,461,373,489"/>
-<area shape="rect" id="Node000002" href="$classaudio__tools_1_1_base_buffer.html" title=" " alt="" coords="252,225,382,252"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="304,264,287,306,273,352,272,382,279,412,300,461,295,460,274,414,267,383,268,351,282,305,301,268"/>
-<area shape="rect" id="Node000009" href="$classaudio__tools_1_1_single_buffer.html" title=" " alt="" coords="594,351,733,379"/>
-<area shape="poly" id="edge10_Node000009_Node000002" title=" " alt="" coords="341,260,383,295,434,325,597,353,592,354,432,330,380,299,340,266"/>
-<area shape="rect" id="Node000003" href="$class_client.html" title=" " alt="" coords="22,351,81,379"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="50,392,55,416,65,435,93,450,137,460,241,471,236,473,136,465,91,455,62,439,50,418,48,397"/>
-<area shape="rect" id="Node000004" href="$class_stream.html" title=" " alt="" coords="5,225,74,252"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="43,265,53,351,48,351,41,270"/>
-<area shape="rect" id="Node000005" href="$class_print.html" title=" " alt="" coords="14,98,65,126"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="40,138,42,224,37,224,39,144"/>
-<area shape="rect" id="Node000006" href="$classint.html" title=" " alt="" coords="103,5,141,33"/>
-<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="123,46,125,110,125,366,128,385,135,402,147,416,162,428,199,447,241,462,236,462,197,452,159,433,143,420,131,405,122,387,120,367,120,110,122,51"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="86,29,64,40,44,58,38,78,39,97,34,97,33,77,39,56,61,36,89,25"/>
-<area shape="poly" id="edge11_Node000009_Node000006" title=" " alt="" coords="156,17,271,22,347,32,429,48,513,74,593,110,630,133,665,159,697,189,725,223,731,244,731,272,724,302,712,329,701,342,688,353,685,349,698,339,708,326,719,300,725,271,726,245,720,226,693,193,662,163,627,137,590,115,511,79,428,53,346,37,271,28,158,22"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="282,351,331,379"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="308,393,308,462,304,460,304,396"/>
-<area shape="rect" id="Node000008" href="$classsize__t.html" title=" " alt="" coords="355,351,414,379"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="371,391,340,439,320,463,317,458,336,435,367,393"/>
-<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="629,386,573,415,510,440,440,457,374,468,373,463,439,452,508,434,571,410,624,387"/>
-<area shape="rect" id="Node000010" href="$classbool.html" title=" " alt="" coords="510,225,559,252"/>
-<area shape="poly" id="edge16_Node000001_Node000010" title=" " alt="" coords="525,265,522,277,499,361,484,407,474,426,464,439,444,453,421,464,374,475,373,469,420,458,441,449,460,435,470,423,479,405,494,360,517,275,521,269"/>
-<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="528,265,528,298,531,313,537,326,559,339,597,352,591,352,557,343,534,329,526,314,522,298,525,269"/>
-<area shape="rect" id="Node000011" href="$classuint64__t.html" title=" " alt="" coords="785,225,859,252"/>
-<area shape="poly" id="edge13_Node000009_Node000011" title=" " alt="" coords="813,265,795,300,768,329,746,343,722,353,720,348,743,338,764,325,791,296,809,268"/>
-<area shape="rect" id="Node000012" href="$classaudio__tools_1_1_allocator.html" title="Memory allocateator which uses malloc." alt="" coords="406,225,486,252"/>
-<area shape="poly" id="edge14_Node000009_Node000012" title=" " alt="" coords="441,266,442,299,446,313,453,325,503,337,597,354,591,354,502,342,450,329,441,315,437,299,438,270"/>
-<area shape="rect" id="Node000013" title=" " alt="" coords="609,225,710,252"/>
-<area shape="poly" id="edge15_Node000009_Node000013" title=" " alt="" coords="662,266,665,352,661,350,659,270"/>
+<area shape="rect" id="Node000001" title="Buffer implementation that stores and retrieves data from a Redis server using the Arduino Client." alt="" coords="973,406,1107,434"/>
+<area shape="rect" id="Node000002" href="$classaudio__tools_1_1_base_buffer.html" title=" " alt="" coords="369,122,499,150"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="514,127,591,128,632,132,671,140,757,164,822,191,882,229,951,286,979,315,1002,348,1034,406,1029,405,998,351,975,319,947,290,879,233,820,196,755,169,670,145,631,137,591,133,516,132"/>
+<area shape="rect" id="Node000009" href="$classaudio__tools_1_1_single_buffer.html" title=" " alt="" coords="694,262,833,290"/>
+<area shape="poly" id="edge10_Node000009_Node000002" title=" " alt="" coords="514,141,605,154,644,163,672,173,699,193,723,216,756,262,751,261,719,220,696,197,669,178,642,168,604,159,516,146"/>
+<area shape="rect" id="Node000003" href="$classsize__t.html" title=" " alt="" coords="734,574,793,602"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="808,598,841,605,877,607,914,603,947,590,967,574,984,555,1010,511,1026,467,1034,436,1038,432,1031,469,1015,513,988,559,971,578,950,594,915,608,877,612,840,610,808,604"/>
+<area shape="rect" id="Node000004" href="$class_client.html" title=" " alt="" coords="734,59,793,87"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="808,66,843,66,881,71,918,82,950,103,981,138,1004,178,1021,222,1032,267,1041,349,1042,407,1037,404,1036,349,1026,268,1016,224,999,181,977,141,947,107,916,87,880,76,843,71,810,71"/>
+<area shape="rect" id="Node000005" href="$class_stream.html" title=" " alt="" coords="400,70,468,98"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="483,80,735,72,731,76,485,85"/>
+<area shape="rect" id="Node000006" href="$class_print.html" title=" " alt="" coords="154,98,205,126"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="219,105,401,85,398,89,221,110"/>
+<area shape="rect" id="Node000007" href="$classint.html" title=" " alt="" coords="5,147,44,175"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="38,132,60,97,91,61,131,32,154,23,178,20,765,20,820,16,865,12,886,13,907,18,928,28,951,46,970,73,987,115,1014,221,1031,330,1040,406,1035,404,1026,330,1009,222,982,117,966,76,947,50,925,33,905,23,885,18,865,17,820,21,765,25,178,25,155,28,134,36,95,65,64,101,43,134"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="56,149,155,117,152,122,60,152"/>
+<area shape="poly" id="edge11_Node000009_Node000007" title=" " alt="" coords="58,164,369,210,520,231,671,254,697,261,692,262,670,260,520,236,369,216,60,169"/>
+<area shape="rect" id="Node000015" href="$classaudio__tools_1_1_vector.html" title=" " alt="" coords="695,520,832,548"/>
+<area shape="poly" id="edge19_Node000015_Node000007" title=" " alt="" coords="43,185,94,254,168,343,212,390,262,436,315,478,370,513,410,531,452,544,495,552,539,556,623,554,697,548,692,549,623,560,539,561,495,557,451,549,408,536,368,518,311,482,258,440,209,394,164,347,90,257,44,191"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="739,639,788,667"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="803,661,837,667,875,669,913,663,947,647,972,625,991,599,1007,569,1018,537,1031,477,1036,436,1040,432,1036,478,1023,539,1011,571,996,601,976,629,950,652,914,668,875,674,836,672,803,666"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="806,294,1014,405,1008,406,805,300"/>
+<area shape="rect" id="Node000010" href="$classbool.html" title=" " alt="" coords="410,387,459,415"/>
+<area shape="poly" id="edge17_Node000001_Node000010" title=" " alt="" coords="474,400,974,416,970,420,475,405"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="473,391,580,366,669,339,711,314,744,291,749,288,714,318,671,344,581,371,475,395"/>
+<area shape="poly" id="edge22_Node000015_Node000010" title=" " alt="" coords="461,423,525,482,697,520,692,521,522,487,460,429"/>
+<area shape="rect" id="Node000011" href="$classuint64__t.html" title=" " alt="" coords="397,174,471,202"/>
+<area shape="poly" id="edge13_Node000009_Node000011" title=" " alt="" coords="486,188,574,198,623,207,671,221,710,239,744,261,739,261,708,244,669,226,622,213,573,203,488,193"/>
+<area shape="rect" id="Node000012" href="$classaudio__tools_1_1_allocator.html" title="Memory allocateator which uses malloc." alt="" coords="395,476,474,504"/>
+<area shape="poly" id="edge14_Node000009_Node000012" title=" " alt="" coords="488,473,592,440,638,421,669,401,678,388,682,375,684,360,692,344,717,313,743,292,747,288,721,316,697,346,690,362,687,376,683,390,672,405,641,425,594,445,490,478"/>
+<area shape="poly" id="edge21_Node000015_Node000012" title=" " alt="" coords="471,509,498,521,524,530,567,537,612,541,697,541,692,542,612,546,567,543,523,535,496,526,472,515"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="384,275,484,303"/>
+<area shape="poly" id="edge15_Node000009_Node000013" title=" " alt="" coords="499,284,696,277,691,280,501,289"/>
+<area shape="rect" id="Node000014" href="$classuint32__t.html" title=" " alt="" coords="726,720,801,748"/>
+<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="816,745,848,749,883,749,917,742,947,726,964,705,979,673,1005,587,1024,498,1035,436,1038,432,1029,499,1010,588,984,675,968,708,950,730,919,747,884,754,848,754,816,750"/>
+<area shape="poly" id="edge18_Node000001_Node000015" title=" " alt="" coords="791,508,821,486,856,465,906,448,976,433,971,435,907,454,858,470,824,490,793,513"/>
+<area shape="rect" id="Node000016" href="$classuint8__t_01_5.html" title=" " alt="" coords="396,615,473,643"/>
+<area shape="poly" id="edge20_Node000015_Node000016" title=" " alt="" coords="488,637,531,642,578,641,626,632,669,612,678,601,681,589,683,575,692,560,712,550,717,548,696,564,688,577,686,590,683,604,672,616,627,637,579,646,531,647,489,643"/>
+<area shape="rect" id="Node000017" href="$classuint8__t.html" title=" " alt="" coords="730,772,797,800"/>
+<area shape="poly" id="edge23_Node000001_Node000017" title=" " alt="" coords="812,795,845,798,881,797,916,789,947,772,966,748,982,709,1008,609,1026,506,1035,436,1039,432,1031,507,1014,610,987,711,970,750,950,776,918,794,882,802,845,803,812,800"/>
 </map>

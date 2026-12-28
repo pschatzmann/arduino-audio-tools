@@ -7,5 +7,6 @@ var searchData=
   ['icystreambuffered_4',['ICYStreamBuffered',['../namespaceaudio__tools.html#aa78db84a3f6cdadae931e4fe622af9ec',1,'audio_tools']]],
   ['icystreambufferedesp32_5',['ICYStreamBufferedESP32',['../namespaceaudio__tools.html#aedd4adeef1b5c5ab6dac8a0d5cd9539d',1,'audio_tools']]],
   ['icystreamesp32_6',['ICYStreamESP32',['../namespaceaudio__tools.html#a1a091fa31d0e6108398c90c8a8d28b2a',1,'audio_tools']]],
-  ['int24_5ft_7',['int24_t',['../namespaceaudio__tools.html#a22fbdd2584e0693fd85ab3142e9122fd',1,'audio_tools']]]
+  ['int24_5ft_7',['int24_t',['../namespaceaudio__tools.html#a22fbdd2584e0693fd85ab3142e9122fd',1,'audio_tools']]],
+  ['isfloat_8',['IsFloat',['../classaudio__tools_1_1_redis_buffer.html#a21a78eb96c2a2a395353414002356fdd',1,'audio_tools::RedisBuffer']]]
 ];

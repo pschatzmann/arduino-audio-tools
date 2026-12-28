@@ -76,8 +76,11 @@ $(function() {
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pro-types">Protected Types</a> &#124;
 <a href="#pro-methods">Protected Member Functions</a> &#124;
+<a href="#pro-static-methods">Static Protected Member Functions</a> &#124;
 <a href="#pro-attribs">Protected Attributes</a> &#124;
+<a href="#pro-static-attribs">Static Protected Attributes</a> &#124;
 <a href="classaudio__tools_1_1_redis_buffer-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">RedisBuffer&lt; T &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__main.html">Arduino Audio Tools</a> &raquo; <a class="el" href="group__communications.html">Communications</a> &#124; <a class="el" href="group__main.html">Arduino Audio Tools</a> &raquo; <a class="el" href="group__tools.html">Tools</a> &raquo; <a class="el" href="group__buffers.html">Buffers</a></div></div></div>
 </div><!--header-->
@@ -102,41 +105,53 @@ Collaboration diagram for RedisBuffer&lt; T &gt;:</div>
 <div class="dyncontent">
 <div class="center"><img src="classaudio__tools_1_1_redis_buffer__coll__graph.png" border="0" usemap="#a_redis_buffer_3_01_t_01_4_coll__map" alt="Collaboration graph"/></div>
 <map name="a_redis_buffer_3_01_t_01_4_coll__map" id="a_redis_buffer_3_01_t_01_4_coll__map">
-<area shape="rect" title="Buffer implementation that stores and retrieves data from a Redis server using the Arduino Client." alt="" coords="239,461,373,489"/>
-<area shape="rect" href="classaudio__tools_1_1_base_buffer.html" title=" " alt="" coords="252,225,382,252"/>
-<area shape="poly" title=" " alt="" coords="304,264,287,306,273,352,272,382,279,412,300,461,295,460,274,414,267,383,268,351,282,305,301,268"/>
-<area shape="rect" href="classaudio__tools_1_1_single_buffer.html" title=" " alt="" coords="594,351,733,379"/>
-<area shape="poly" title=" " alt="" coords="341,260,383,295,434,325,597,353,592,354,432,330,380,299,340,266"/>
-<area shape="rect" href="class_client.html" title=" " alt="" coords="22,351,81,379"/>
-<area shape="poly" title=" " alt="" coords="50,392,55,416,65,435,93,450,137,460,241,471,236,473,136,465,91,455,62,439,50,418,48,397"/>
-<area shape="rect" href="class_stream.html" title=" " alt="" coords="5,225,74,252"/>
-<area shape="poly" title=" " alt="" coords="43,265,53,351,48,351,41,270"/>
-<area shape="rect" href="class_print.html" title=" " alt="" coords="14,98,65,126"/>
-<area shape="poly" title=" " alt="" coords="40,138,42,224,37,224,39,144"/>
-<area shape="rect" href="classint.html" title=" " alt="" coords="103,5,141,33"/>
-<area shape="poly" title=" " alt="" coords="123,46,125,110,125,366,128,385,135,402,147,416,162,428,199,447,241,462,236,462,197,452,159,433,143,420,131,405,122,387,120,367,120,110,122,51"/>
-<area shape="poly" title=" " alt="" coords="86,29,64,40,44,58,38,78,39,97,34,97,33,77,39,56,61,36,89,25"/>
-<area shape="poly" title=" " alt="" coords="156,17,271,22,347,32,429,48,513,74,593,110,630,133,665,159,697,189,725,223,731,244,731,272,724,302,712,329,701,342,688,353,685,349,698,339,708,326,719,300,725,271,726,245,720,226,693,193,662,163,627,137,590,115,511,79,428,53,346,37,271,28,158,22"/>
-<area shape="rect" title=" " alt="" coords="282,351,331,379"/>
-<area shape="poly" title=" " alt="" coords="308,393,308,462,304,460,304,396"/>
-<area shape="rect" href="classsize__t.html" title=" " alt="" coords="355,351,414,379"/>
-<area shape="poly" title=" " alt="" coords="371,391,340,439,320,463,317,458,336,435,367,393"/>
-<area shape="poly" title=" " alt="" coords="629,386,573,415,510,440,440,457,374,468,373,463,439,452,508,434,571,410,624,387"/>
-<area shape="rect" href="classbool.html" title=" " alt="" coords="510,225,559,252"/>
-<area shape="poly" title=" " alt="" coords="525,265,522,277,499,361,484,407,474,426,464,439,444,453,421,464,374,475,373,469,420,458,441,449,460,435,470,423,479,405,494,360,517,275,521,269"/>
-<area shape="poly" title=" " alt="" coords="528,265,528,298,531,313,537,326,559,339,597,352,591,352,557,343,534,329,526,314,522,298,525,269"/>
-<area shape="rect" href="classuint64__t.html" title=" " alt="" coords="785,225,859,252"/>
-<area shape="poly" title=" " alt="" coords="813,265,795,300,768,329,746,343,722,353,720,348,743,338,764,325,791,296,809,268"/>
-<area shape="rect" href="classaudio__tools_1_1_allocator.html" title="Memory allocateator which uses malloc." alt="" coords="406,225,486,252"/>
-<area shape="poly" title=" " alt="" coords="441,266,442,299,446,313,453,325,503,337,597,354,591,354,502,342,450,329,441,315,437,299,438,270"/>
-<area shape="rect" title=" " alt="" coords="609,225,710,252"/>
-<area shape="poly" title=" " alt="" coords="662,266,665,352,661,350,659,270"/>
+<area shape="rect" title="Buffer implementation that stores and retrieves data from a Redis server using the Arduino Client." alt="" coords="973,406,1107,434"/>
+<area shape="rect" href="classaudio__tools_1_1_base_buffer.html" title=" " alt="" coords="369,122,499,150"/>
+<area shape="poly" title=" " alt="" coords="514,127,591,128,632,132,671,140,757,164,822,191,882,229,951,286,979,315,1002,348,1034,406,1029,405,998,351,975,319,947,290,879,233,820,196,755,169,670,145,631,137,591,133,516,132"/>
+<area shape="rect" href="classaudio__tools_1_1_single_buffer.html" title=" " alt="" coords="694,262,833,290"/>
+<area shape="poly" title=" " alt="" coords="514,141,605,154,644,163,672,173,699,193,723,216,756,262,751,261,719,220,696,197,669,178,642,168,604,159,516,146"/>
+<area shape="rect" href="classsize__t.html" title=" " alt="" coords="734,574,793,602"/>
+<area shape="poly" title=" " alt="" coords="808,598,841,605,877,607,914,603,947,590,967,574,984,555,1010,511,1026,467,1034,436,1038,432,1031,469,1015,513,988,559,971,578,950,594,915,608,877,612,840,610,808,604"/>
+<area shape="rect" href="class_client.html" title=" " alt="" coords="734,59,793,87"/>
+<area shape="poly" title=" " alt="" coords="808,66,843,66,881,71,918,82,950,103,981,138,1004,178,1021,222,1032,267,1041,349,1042,407,1037,404,1036,349,1026,268,1016,224,999,181,977,141,947,107,916,87,880,76,843,71,810,71"/>
+<area shape="rect" href="class_stream.html" title=" " alt="" coords="400,70,468,98"/>
+<area shape="poly" title=" " alt="" coords="483,80,735,72,731,76,485,85"/>
+<area shape="rect" href="class_print.html" title=" " alt="" coords="154,98,205,126"/>
+<area shape="poly" title=" " alt="" coords="219,105,401,85,398,89,221,110"/>
+<area shape="rect" href="classint.html" title=" " alt="" coords="5,147,44,175"/>
+<area shape="poly" title=" " alt="" coords="38,132,60,97,91,61,131,32,154,23,178,20,765,20,820,16,865,12,886,13,907,18,928,28,951,46,970,73,987,115,1014,221,1031,330,1040,406,1035,404,1026,330,1009,222,982,117,966,76,947,50,925,33,905,23,885,18,865,17,820,21,765,25,178,25,155,28,134,36,95,65,64,101,43,134"/>
+<area shape="poly" title=" " alt="" coords="56,149,155,117,152,122,60,152"/>
+<area shape="poly" title=" " alt="" coords="58,164,369,210,520,231,671,254,697,261,692,262,670,260,520,236,369,216,60,169"/>
+<area shape="rect" href="classaudio__tools_1_1_vector.html" title=" " alt="" coords="695,520,832,548"/>
+<area shape="poly" title=" " alt="" coords="43,185,94,254,168,343,212,390,262,436,315,478,370,513,410,531,452,544,495,552,539,556,623,554,697,548,692,549,623,560,539,561,495,557,451,549,408,536,368,518,311,482,258,440,209,394,164,347,90,257,44,191"/>
+<area shape="rect" title=" " alt="" coords="739,639,788,667"/>
+<area shape="poly" title=" " alt="" coords="803,661,837,667,875,669,913,663,947,647,972,625,991,599,1007,569,1018,537,1031,477,1036,436,1040,432,1036,478,1023,539,1011,571,996,601,976,629,950,652,914,668,875,674,836,672,803,666"/>
+<area shape="poly" title=" " alt="" coords="806,294,1014,405,1008,406,805,300"/>
+<area shape="rect" href="classbool.html" title=" " alt="" coords="410,387,459,415"/>
+<area shape="poly" title=" " alt="" coords="474,400,974,416,970,420,475,405"/>
+<area shape="poly" title=" " alt="" coords="473,391,580,366,669,339,711,314,744,291,749,288,714,318,671,344,581,371,475,395"/>
+<area shape="poly" title=" " alt="" coords="461,423,525,482,697,520,692,521,522,487,460,429"/>
+<area shape="rect" href="classuint64__t.html" title=" " alt="" coords="397,174,471,202"/>
+<area shape="poly" title=" " alt="" coords="486,188,574,198,623,207,671,221,710,239,744,261,739,261,708,244,669,226,622,213,573,203,488,193"/>
+<area shape="rect" href="classaudio__tools_1_1_allocator.html" title="Memory allocateator which uses malloc." alt="" coords="395,476,474,504"/>
+<area shape="poly" title=" " alt="" coords="488,473,592,440,638,421,669,401,678,388,682,375,684,360,692,344,717,313,743,292,747,288,721,316,697,346,690,362,687,376,683,390,672,405,641,425,594,445,490,478"/>
+<area shape="poly" title=" " alt="" coords="471,509,498,521,524,530,567,537,612,541,697,541,692,542,612,546,567,543,523,535,496,526,472,515"/>
+<area shape="rect" title=" " alt="" coords="384,275,484,303"/>
+<area shape="poly" title=" " alt="" coords="499,284,696,277,691,280,501,289"/>
+<area shape="rect" href="classuint32__t.html" title=" " alt="" coords="726,720,801,748"/>
+<area shape="poly" title=" " alt="" coords="816,745,848,749,883,749,917,742,947,726,964,705,979,673,1005,587,1024,498,1035,436,1038,432,1029,499,1010,588,984,675,968,708,950,730,919,747,884,754,848,754,816,750"/>
+<area shape="poly" title=" " alt="" coords="791,508,821,486,856,465,906,448,976,433,971,435,907,454,858,470,824,490,793,513"/>
+<area shape="rect" href="classuint8__t_01_5.html" title=" " alt="" coords="396,615,473,643"/>
+<area shape="poly" title=" " alt="" coords="488,637,531,642,578,641,626,632,669,612,678,601,681,589,683,575,692,560,712,550,717,548,696,564,688,577,686,590,683,604,672,616,627,637,579,646,531,647,489,643"/>
+<area shape="rect" href="classuint8__t.html" title=" " alt="" coords="730,772,797,800"/>
+<area shape="poly" title=" " alt="" coords="812,795,845,798,881,797,916,789,947,772,966,748,982,709,1008,609,1026,506,1035,436,1039,432,1031,507,1014,610,987,711,970,750,950,776,918,794,882,802,845,803,812,800"/>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html">RedisResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reply of the server.  <a href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -144,14 +159,20 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a2a44c2a3056b80a5a958dec71f3f5cf3" id="r_a2a44c2a3056b80a5a958dec71f3f5cf3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a2a44c2a3056b80a5a958dec71f3f5cf3">RedisBuffer</a> (<a class="el" href="class_client.html">Client</a> &amp;<a class="el" href="classaudio__tools_1_1_redis_buffer.html#a2393964ec1457f7107841f64f396c458">client</a>, const char *<a class="el" href="classaudio__tools_1_1_redis_buffer.html#acd3d88da3c0e0313c3645ff34f62f542">key</a>, <a class="el" href="classsize__t.html">size_t</a> <a class="el" href="classaudio__tools_1_1_redis_buffer.html#af4728438dee601cb2554d9bf18d78a43">max_size</a>, <a class="el" href="classsize__t.html">size_t</a> <a class="el" href="classaudio__tools_1_1_redis_buffer.html#aa0e185fd5cc9e1571b23f4d92b556613">local_buf_size</a>=512, <a class="el" href="classint.html">int</a> <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a90e112dfd1c04774eb392ad6db2903ec">expire_seconds</a>=60 *60)</td></tr>
 <tr class="memdesc:a2a44c2a3056b80a5a958dec71f3f5cf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classaudio__tools_1_1_redis_buffer.html" title="Buffer implementation that stores and retrieves data from a Redis server using the Arduino Client.">RedisBuffer</a>.  <br /></td></tr>
 <tr class="separator:a2a44c2a3056b80a5a958dec71f3f5cf3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24cdbb1ea6d81fd1955dc29d1170b9cd" id="r_a24cdbb1ea6d81fd1955dc29d1170b9cd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a24cdbb1ea6d81fd1955dc29d1170b9cd">RedisBuffer</a> (const <a class="el" href="classaudio__tools_1_1_redis_buffer.html">RedisBuffer</a> &amp;)=delete</td></tr>
+<tr class="memdesc:a24cdbb1ea6d81fd1955dc29d1170b9cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Not copyable: pending writes would be sent multiple times.  <br /></td></tr>
+<tr class="separator:a24cdbb1ea6d81fd1955dc29d1170b9cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add0af0ef5007f86066c9762be971a0f9" id="r_add0af0ef5007f86066c9762be971a0f9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#add0af0ef5007f86066c9762be971a0f9">~RedisBuffer</a> ()</td></tr>
+<tr class="memdesc:add0af0ef5007f86066c9762be971a0f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends the pending writes.  <br /></td></tr>
+<tr class="separator:add0af0ef5007f86066c9762be971a0f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9038db8faec57f3770d30ed8f05270e4" id="r_a9038db8faec57f3770d30ed8f05270e4"><td class="memItemLeft" align="right" valign="top">T *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a9038db8faec57f3770d30ed8f05270e4">address</a> () override</td></tr>
 <tr class="memdesc:a9038db8faec57f3770d30ed8f05270e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the address of the start of the physical read buffer (not supported).  <br /></td></tr>
 <tr class="separator:a9038db8faec57f3770d30ed8f05270e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a692e2b18b3c2452e38e3f558ad87e9a5" id="r_a692e2b18b3c2452e38e3f558ad87e9a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classint.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a692e2b18b3c2452e38e3f558ad87e9a5">available</a> () override</td></tr>
-<tr class="memdesc:a692e2b18b3c2452e38e3f558ad87e9a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of elements available to read (local + Redis). Flushes any pending writes before checking.  <br /></td></tr>
+<tr class="memdesc:a692e2b18b3c2452e38e3f558ad87e9a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of elements available to read (local + Redis), including the pending writes.  <br /></td></tr>
 <tr class="separator:a692e2b18b3c2452e38e3f558ad87e9a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a87b51853b7bf1bc90d9efa9f3b8d4fea" id="r_a87b51853b7bf1bc90d9efa9f3b8d4fea"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classint.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a87b51853b7bf1bc90d9efa9f3b8d4fea">availableForWrite</a> () override</td></tr>
-<tr class="memdesc:a87b51853b7bf1bc90d9efa9f3b8d4fea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of elements that can be written before reaching max_size. There are are no checks in place that would prevent that the size values is exeeded: This is for information only!  <br /></td></tr>
+<tr class="memdesc:a87b51853b7bf1bc90d9efa9f3b8d4fea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of elements that can be written before reaching max_size.  <br /></td></tr>
 <tr class="separator:a87b51853b7bf1bc90d9efa9f3b8d4fea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a267f8aa1cda7c4bf1cd632b7a3c611f7" id="r_a267f8aa1cda7c4bf1cd632b7a3c611f7"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classint.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_base_buffer.html#a267f8aa1cda7c4bf1cd632b7a3c611f7">bufferCountEmpty</a> ()</td></tr>
 <tr class="memdesc:a267f8aa1cda7c4bf1cd632b7a3c611f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provides the number of entries that are available to write: -1 does not apply.  <br /></td></tr>
@@ -165,8 +186,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a5e526a739923663ae76533d9ad9eb656" id="r_a5e526a739923663ae76533d9ad9eb656"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classint.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_base_buffer.html#a5e526a739923663ae76533d9ad9eb656">clearArray</a> (<a class="el" href="classint.html">int</a> len)</td></tr>
 <tr class="memdesc:a5e526a739923663ae76533d9ad9eb656"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes the next len entries.  <br /></td></tr>
 <tr class="separator:a5e526a739923663ae76533d9ad9eb656"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad3aed50bc3b4459454ccb8c64f5ced5a" id="r_ad3aed50bc3b4459454ccb8c64f5ced5a"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_base_buffer.html#ad3aed50bc3b4459454ccb8c64f5ced5a">flush</a> ()</td></tr>
-<tr class="separator:ad3aed50bc3b4459454ccb8c64f5ced5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04f2540d940cc37b5c2538ed8e5b54be" id="r_a04f2540d940cc37b5c2538ed8e5b54be"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a04f2540d940cc37b5c2538ed8e5b54be">flush</a> () override</td></tr>
+<tr class="memdesc:a04f2540d940cc37b5c2538ed8e5b54be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends all pending writes to Redis.  <br /></td></tr>
+<tr class="separator:a04f2540d940cc37b5c2538ed8e5b54be"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a047f603a4a26ab4870619748148c2c71" id="r_a047f603a4a26ab4870619748148c2c71"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classfloat.html">float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_base_buffer.html#a047f603a4a26ab4870619748148c2c71">freePercent</a> ()</td></tr>
 <tr class="memdesc:a047f603a4a26ab4870619748148c2c71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the free space of the buffer in %.  <br /></td></tr>
 <tr class="separator:a047f603a4a26ab4870619748148c2c71"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -178,71 +200,145 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:abcd92c9b245692b77908d66e3cbc7bc5" id="r_abcd92c9b245692b77908d66e3cbc7bc5"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classfloat.html">float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_base_buffer.html#abcd92c9b245692b77908d66e3cbc7bc5">levelPercent</a> ()</td></tr>
 <tr class="memdesc:abcd92c9b245692b77908d66e3cbc7bc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the level of the buffer in %.  <br /></td></tr>
 <tr class="separator:abcd92c9b245692b77908d66e3cbc7bc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0aae7b8a5fcb199e3099be0a88b7c62c" id="r_a0aae7b8a5fcb199e3099be0a88b7c62c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classaudio__tools_1_1_redis_buffer.html">RedisBuffer</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a0aae7b8a5fcb199e3099be0a88b7c62c">operator=</a> (const <a class="el" href="classaudio__tools_1_1_redis_buffer.html">RedisBuffer</a> &amp;)=delete</td></tr>
+<tr class="separator:a0aae7b8a5fcb199e3099be0a88b7c62c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a403ee56f3d9b781a21f260a79822a690" id="r_a403ee56f3d9b781a21f260a79822a690"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a403ee56f3d9b781a21f260a79822a690">peek</a> (T &amp;result) override</td></tr>
-<tr class="memdesc:a403ee56f3d9b781a21f260a79822a690"><td class="mdescLeft">&#160;</td><td class="mdescRight">Peeks at the next value in Redis directly (no local buffer). Flushes any pending writes before peeking.  <br /></td></tr>
+<tr class="memdesc:a403ee56f3d9b781a21f260a79822a690"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provides the next value w/o removing it from the buffer. The local read buffer is refilled from Redis when it is empty.  <br /></td></tr>
 <tr class="separator:a403ee56f3d9b781a21f260a79822a690"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a561678b19e43ad0116146987c3d3392a" id="r_a561678b19e43ad0116146987c3d3392a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a561678b19e43ad0116146987c3d3392a">read</a> (T &amp;result) override</td></tr>
-<tr class="memdesc:a561678b19e43ad0116146987c3d3392a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a single value from Redis directly (no local buffer). Flushes any pending writes before reading.  <br /></td></tr>
+<tr class="memdesc:a561678b19e43ad0116146987c3d3392a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a single value from the local read buffer, which is refilled from Redis when it is empty.  <br /></td></tr>
 <tr class="separator:a561678b19e43ad0116146987c3d3392a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af1938d4e75b82ae0d75408f094611af4" id="r_af1938d4e75b82ae0d75408f094611af4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classint.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#af1938d4e75b82ae0d75408f094611af4">readArray</a> (T data[], <a class="el" href="classint.html">int</a> len) override</td></tr>
-<tr class="memdesc:af1938d4e75b82ae0d75408f094611af4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads multiple values from the buffer in one batch. Flushes any pending writes before reading.  <br /></td></tr>
+<tr class="memdesc:af1938d4e75b82ae0d75408f094611af4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads multiple values from the buffer in one batch.  <br /></td></tr>
 <tr class="separator:af1938d4e75b82ae0d75408f094611af4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aebfcdbbd0fe4efbff10b180be50ca6bc" id="r_aebfcdbbd0fe4efbff10b180be50ca6bc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#aebfcdbbd0fe4efbff10b180be50ca6bc">reset</a> () override</td></tr>
-<tr class="memdesc:aebfcdbbd0fe4efbff10b180be50ca6bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears the buffer both locally and on the Redis server. Flushes any pending writes before clearing.  <br /></td></tr>
+<tr class="memdesc:aebfcdbbd0fe4efbff10b180be50ca6bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears the buffer both locally and on the Redis server. Pending writes are dropped.  <br /></td></tr>
 <tr class="separator:aebfcdbbd0fe4efbff10b180be50ca6bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac5d803a3d1e6f0a5402fd9a25aaa7b61" id="r_ac5d803a3d1e6f0a5402fd9a25aaa7b61"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#ac5d803a3d1e6f0a5402fd9a25aaa7b61">resize</a> (<a class="el" href="classsize__t.html">size_t</a> <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a128a3f6e587ccc181112bb2892440990">size</a>) override</td></tr>
-<tr class="memdesc:ac5d803a3d1e6f0a5402fd9a25aaa7b61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resizes the maximum buffer size. This operation is only allowed before any write has occurred.  <br /></td></tr>
+<tr class="memdesc:ac5d803a3d1e6f0a5402fd9a25aaa7b61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the maximum buffer size.  <br /></td></tr>
 <tr class="separator:ac5d803a3d1e6f0a5402fd9a25aaa7b61"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa1a1e4ba18213733c8f6016dcb403365" id="r_aa1a1e4ba18213733c8f6016dcb403365"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_base_buffer.html#aa1a1e4ba18213733c8f6016dcb403365">resize</a> (<a class="el" href="classsize__t.html">size_t</a> <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a128a3f6e587ccc181112bb2892440990">size</a>, <a class="el" href="classint.html">int</a> count)</td></tr>
 <tr class="memdesc:aa1a1e4ba18213733c8f6016dcb403365"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resize the buffer by indicating the size and count (allocated bytes = size * count)  <br /></td></tr>
 <tr class="separator:aa1a1e4ba18213733c8f6016dcb403365"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5a84b91be149970d91afe46122f4361e" id="r_a5a84b91be149970d91afe46122f4361e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a5a84b91be149970d91afe46122f4361e">setExpire</a> (<a class="el" href="classint.html">int</a> seconds)</td></tr>
-<tr class="memdesc:a5a84b91be149970d91afe46122f4361e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the expiration time (in seconds) for the Redis key. The expiration will be refreshed on every write/flush.  <br /></td></tr>
+<tr class="memdesc:a5a84b91be149970d91afe46122f4361e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the expiration time (in seconds) for the Redis key. The expiration will be refreshed whenever data is sent to Redis.  <br /></td></tr>
 <tr class="separator:a5a84b91be149970d91afe46122f4361e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd161472313453900be03125625bdf3e" id="r_acd161472313453900be03125625bdf3e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#acd161472313453900be03125625bdf3e">setRefreshInterval</a> (<a class="el" href="classuint32__t.html">uint32_t</a> ms)</td></tr>
+<tr class="memdesc:acd161472313453900be03125625bdf3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines how long the number of entries on the server is cached, so that <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a692e2b18b3c2452e38e3f558ad87e9a5" title="Returns the number of elements available to read (local + Redis), including the pending writes.">available()</a>, <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a87b51853b7bf1bc90d9efa9f3b8d4fea" title="Returns the number of elements that can be written before reaching max_size.">availableForWrite()</a> and <a class="el" href="classaudio__tools_1_1_base_buffer.html#aac0ab007845c29d8d4c9b96a3cbbe2c9" title="checks if the buffer is full">isFull()</a> do not need to access the network each time. Changes by other devices are visible after this time at the latest.  <br /></td></tr>
+<tr class="separator:acd161472313453900be03125625bdf3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a467cf83e47976a3a12f4ecd28384c126" id="r_a467cf83e47976a3a12f4ecd28384c126"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a467cf83e47976a3a12f4ecd28384c126">setTimeout</a> (<a class="el" href="classuint32__t.html">uint32_t</a> ms)</td></tr>
+<tr class="memdesc:a467cf83e47976a3a12f4ecd28384c126"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines how long we wait for the server in ms (default: 5000)  <br /></td></tr>
+<tr class="separator:a467cf83e47976a3a12f4ecd28384c126"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a128a3f6e587ccc181112bb2892440990" id="r_a128a3f6e587ccc181112bb2892440990"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classsize__t.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a128a3f6e587ccc181112bb2892440990">size</a> () override</td></tr>
 <tr class="memdesc:a128a3f6e587ccc181112bb2892440990"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the maximum capacity of the buffer.  <br /></td></tr>
 <tr class="separator:a128a3f6e587ccc181112bb2892440990"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6026e931dd6de99bbe07fafb875048f1" id="r_a6026e931dd6de99bbe07fafb875048f1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a6026e931dd6de99bbe07fafb875048f1">write</a> (T data) override</td></tr>
-<tr class="memdesc:a6026e931dd6de99bbe07fafb875048f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Buffers a single value for writing to Redis. Data is only sent to Redis when the local buffer is full or writeArray is called.  <br /></td></tr>
+<tr class="memdesc:a6026e931dd6de99bbe07fafb875048f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Buffers a single value for writing to Redis. Data is only sent to Redis when the local buffer is full or <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a04f2540d940cc37b5c2538ed8e5b54be" title="Sends all pending writes to Redis.">flush()</a> is called.  <br /></td></tr>
 <tr class="separator:a6026e931dd6de99bbe07fafb875048f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aad1958ec38b63a35ddc8209d646f1ed0" id="r_aad1958ec38b63a35ddc8209d646f1ed0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classint.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#aad1958ec38b63a35ddc8209d646f1ed0">writeArray</a> (const T data[], <a class="el" href="classint.html">int</a> len) override</td></tr>
-<tr class="memdesc:aad1958ec38b63a35ddc8209d646f1ed0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes multiple values to Redis in one batch. Flushes any pending writes before sending the new data.  <br /></td></tr>
+<tr class="memdesc:aad1958ec38b63a35ddc8209d646f1ed0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes multiple values. Complete batches are sent to Redis: call <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a04f2540d940cc37b5c2538ed8e5b54be" title="Sends all pending writes to Redis.">flush()</a> to send the remaining values.  <br /></td></tr>
 <tr class="separator:aad1958ec38b63a35ddc8209d646f1ed0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4d3100be7fa69e3ddd9896141f143c99" id="r_a4d3100be7fa69e3ddd9896141f143c99"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classint.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_base_buffer.html#a4d3100be7fa69e3ddd9896141f143c99">writeArrayOverwrite</a> (const T data[], <a class="el" href="classint.html">int</a> len)</td></tr>
 <tr class="memdesc:a4d3100be7fa69e3ddd9896141f143c99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills the buffer data and overwrites the oldest data if the buffer is full.  <br /></td></tr>
 <tr class="separator:a4d3100be7fa69e3ddd9896141f143c99"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-types" name="pro-types"></a>
+Protected Types</h2></td></tr>
+<tr class="memitem:a21a78eb96c2a2a395353414002356fdd" id="r_a21a78eb96c2a2a395353414002356fdd"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a21a78eb96c2a2a395353414002356fdd">IsFloat</a> = typename std::is_floating_point&lt; <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a5a218ccc74c01592a8235b17885a0cc0">Number</a> &gt;::type</td></tr>
+<tr class="separator:a21a78eb96c2a2a395353414002356fdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a218ccc74c01592a8235b17885a0cc0" id="r_a5a218ccc74c01592a8235b17885a0cc0"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a5a218ccc74c01592a8235b17885a0cc0">Number</a> = decltype(+std::declval&lt; T &amp; &gt;())</td></tr>
+<tr class="memdesc:a5a218ccc74c01592a8235b17885a0cc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Built in type which is used to convert T: e.g. int for int24_t.  <br /></td></tr>
+<tr class="separator:a5a218ccc74c01592a8235b17885a0cc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
-<tr class="memitem:aa6921413b2e41b38015f0361c3d3447e" id="r_aa6921413b2e41b38015f0361c3d3447e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#aa6921413b2e41b38015f0361c3d3447e">clearResponse</a> ()</td></tr>
-<tr class="separator:aa6921413b2e41b38015f0361c3d3447e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c9e8d74725af5b1f38332ede74262c0" id="r_a1c9e8d74725af5b1f38332ede74262c0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a1c9e8d74725af5b1f38332ede74262c0">fail</a> (const char *msg)</td></tr>
+<tr class="memdesc:a1c9e8d74725af5b1f38332ede74262c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The state of the connection is not known any more, so we close it.  <br /></td></tr>
+<tr class="separator:a1c9e8d74725af5b1f38332ede74262c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7c9ae493c72dff5d7bc0bfbfd0e0fde9" id="r_a7c9ae493c72dff5d7bc0bfbfd0e0fde9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a7c9ae493c72dff5d7bc0bfbfd0e0fde9">fillReadBuffer</a> ()</td></tr>
-<tr class="memdesc:a7c9ae493c72dff5d7bc0bfbfd0e0fde9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills the local read buffer from Redis using LRANGE. After reading, removes the items from Redis using LTRIM.  <br /></td></tr>
+<tr class="memdesc:a7c9ae493c72dff5d7bc0bfbfd0e0fde9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills the (empty) local read buffer from Redis using LPOP with a count, or LRANGE and LTRIM if this is not supported by the server.  <br /></td></tr>
 <tr class="separator:a7c9ae493c72dff5d7bc0bfbfd0e0fde9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3591c669cb538047dd8191429e04a01f" id="r_a3591c669cb538047dd8191429e04a01f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a3591c669cb538047dd8191429e04a01f">flushWrite</a> ()</td></tr>
-<tr class="memdesc:a3591c669cb538047dd8191429e04a01f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flushes buffered writes to Redis using RPUSH and sets expiration if configured.  <br /></td></tr>
-<tr class="separator:a3591c669cb538047dd8191429e04a01f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae56e07cedbdbfafb3ef36b5743a6e174" id="r_ae56e07cedbdbfafb3ef36b5743a6e174"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html">RedisResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#ae56e07cedbdbfafb3ef36b5743a6e174">readResponse</a> ()</td></tr>
-<tr class="memdesc:ae56e07cedbdbfafb3ef36b5743a6e174"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a single line response from the Redis server and parses it into a <a class="el" href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html">RedisResult</a>.  <br /></td></tr>
-<tr class="separator:ae56e07cedbdbfafb3ef36b5743a6e174"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af121198646666c06714c960ad4336d70" id="r_af121198646666c06714c960ad4336d70"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#af121198646666c06714c960ad4336d70">flushWrite</a> ()</td></tr>
+<tr class="memdesc:af121198646666c06714c960ad4336d70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends buffered writes to Redis using RPUSH and sets expiration if configured.  <br /></td></tr>
+<tr class="separator:af121198646666c06714c960ad4336d70"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a772f8f0487e0d3804e9da7585e23a29a" id="r_a772f8f0487e0d3804e9da7585e23a29a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a772f8f0487e0d3804e9da7585e23a29a">isConnected</a> ()</td></tr>
+<tr class="separator:a772f8f0487e0d3804e9da7585e23a29a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6619ba26f84b097bd131c215cca4eea5" id="r_a6619ba26f84b097bd131c215cca4eea5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classsize__t.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a6619ba26f84b097bd131c215cca4eea5">knownSize</a> ()</td></tr>
+<tr class="memdesc:a6619ba26f84b097bd131c215cca4eea5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of entries w/o accessing the server.  <br /></td></tr>
+<tr class="separator:a6619ba26f84b097bd131c215cca4eea5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0551c1ea33ccc5de1fe8a6b2745d7adf" id="r_a0551c1ea33ccc5de1fe8a6b2745d7adf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a0551c1ea33ccc5de1fe8a6b2745d7adf">persist</a> ()</td></tr>
+<tr class="memdesc:a0551c1ea33ccc5de1fe8a6b2745d7adf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes the expiration of the key.  <br /></td></tr>
+<tr class="separator:a0551c1ea33ccc5de1fe8a6b2745d7adf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73923f31b15d418685f6b2d882915adb" id="r_a73923f31b15d418685f6b2d882915adb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a73923f31b15d418685f6b2d882915adb">readBulk</a> (<a class="el" href="classlong.html">long</a> <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a128a3f6e587ccc181112bb2892440990">size</a>)</td></tr>
+<tr class="memdesc:a73923f31b15d418685f6b2d882915adb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a value with the indicated length into text.  <br /></td></tr>
+<tr class="separator:a73923f31b15d418685f6b2d882915adb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc389622697a627d9a830a6704905561" id="r_adc389622697a627d9a830a6704905561"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classint.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#adc389622697a627d9a830a6704905561">readChar</a> ()</td></tr>
+<tr class="memdesc:adc389622697a627d9a830a6704905561"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provides the next received character or -1 if there was an error.  <br /></td></tr>
+<tr class="separator:adc389622697a627d9a830a6704905561"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a986d1e4dee1be06e31a781ce4b847fe0" id="r_a986d1e4dee1be06e31a781ce4b847fe0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a986d1e4dee1be06e31a781ce4b847fe0">readLine</a> ()</td></tr>
+<tr class="memdesc:a986d1e4dee1be06e31a781ce4b847fe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a line (w/o the line end) into text.  <br /></td></tr>
+<tr class="separator:a986d1e4dee1be06e31a781ce4b847fe0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1d69e4035f5fb3d80597e528feb1f71" id="r_aa1d69e4035f5fb3d80597e528feb1f71"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html">RedisResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#aa1d69e4035f5fb3d80597e528feb1f71">readResponse</a> (<a class="el" href="classaudio__tools_1_1_single_buffer.html">SingleBuffer</a>&lt; T &gt; *values=nullptr)</td></tr>
+<tr class="memdesc:aa1d69e4035f5fb3d80597e528feb1f71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the complete response from the Redis server and parses it into a <a class="el" href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html" title="Reply of the server.">RedisResult</a>.  <br /></td></tr>
+<tr class="separator:aa1d69e4035f5fb3d80597e528feb1f71"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3ace05f60c4af3ea976712fe8736471f" id="r_a3ace05f60c4af3ea976712fe8736471f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a3ace05f60c4af3ea976712fe8736471f">redisCommand</a> (const <a class="el" href="class_string.html">String</a> &amp;cmd, const <a class="el" href="class_string.html">String</a> &amp;arg1=&quot;&quot;, const <a class="el" href="class_string.html">String</a> &amp;arg2=&quot;&quot;, const <a class="el" href="class_string.html">String</a> &amp;arg3=&quot;&quot;)</td></tr>
 <tr class="memdesc:a3ace05f60c4af3ea976712fe8736471f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a Redis command in RESP format.  <br /></td></tr>
 <tr class="separator:a3ace05f60c4af3ea976712fe8736471f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a47be5a30c4e8f6f21bcde6dbea3530ff" id="r_a47be5a30c4e8f6f21bcde6dbea3530ff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html">RedisResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a47be5a30c4e8f6f21bcde6dbea3530ff">sendCommand</a> (const <a class="el" href="class_string.html">String</a> &amp;cmd)</td></tr>
-<tr class="memdesc:a47be5a30c4e8f6f21bcde6dbea3530ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a command to the Redis server and returns the parsed result.  <br /></td></tr>
-<tr class="separator:a47be5a30c4e8f6f21bcde6dbea3530ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0d5fd098dd982b92e4f1d999ee01208" id="r_ac0d5fd098dd982b92e4f1d999ee01208"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#ac0d5fd098dd982b92e4f1d999ee01208">reserve</a> (<a class="el" href="classsize__t.html">size_t</a> len)</td></tr>
+<tr class="separator:ac0d5fd098dd982b92e4f1d999ee01208"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f268c4fc57e5046661106ccd6d017be" id="r_a7f268c4fc57e5046661106ccd6d017be"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a7f268c4fc57e5046661106ccd6d017be">send</a> (const char *data, <a class="el" href="classsize__t.html">size_t</a> len)</td></tr>
+<tr class="memdesc:a7f268c4fc57e5046661106ccd6d017be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the data to the send buffer, which is sent when it is full.  <br /></td></tr>
+<tr class="separator:a7f268c4fc57e5046661106ccd6d017be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaba401c9e5e0e275c7dd1e25494c956c" id="r_aaba401c9e5e0e275c7dd1e25494c956c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#aaba401c9e5e0e275c7dd1e25494c956c">sendBuffer</a> ()</td></tr>
+<tr class="memdesc:aaba401c9e5e0e275c7dd1e25494c956c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends the content of the send buffer.  <br /></td></tr>
+<tr class="separator:aaba401c9e5e0e275c7dd1e25494c956c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e0405b3e59ee93862700a9a29db11de" id="r_a6e0405b3e59ee93862700a9a29db11de"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html">RedisResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a6e0405b3e59ee93862700a9a29db11de">sendCommand</a> (const <a class="el" href="class_string.html">String</a> &amp;cmd, <a class="el" href="classaudio__tools_1_1_single_buffer.html">SingleBuffer</a>&lt; T &gt; *values=nullptr)</td></tr>
+<tr class="memdesc:a6e0405b3e59ee93862700a9a29db11de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a command to the Redis server and returns the parsed result.  <br /></td></tr>
+<tr class="separator:a6e0405b3e59ee93862700a9a29db11de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8d2faa30f63170fd1ed54e12dfa0156" id="r_ad8d2faa30f63170fd1ed54e12dfa0156"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#ad8d2faa30f63170fd1ed54e12dfa0156">setCount</a> (<a class="el" href="classsize__t.html">size_t</a> count)</td></tr>
+<tr class="separator:ad8d2faa30f63170fd1ed54e12dfa0156"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18de50b34328a0656b8bbc271f33ea7d" id="r_a18de50b34328a0656b8bbc271f33ea7d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a18de50b34328a0656b8bbc271f33ea7d">updateCount</a> ()</td></tr>
+<tr class="memdesc:a18de50b34328a0656b8bbc271f33ea7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determines the number of entries on the server if the value is outdated.  <br /></td></tr>
+<tr class="separator:a18de50b34328a0656b8bbc271f33ea7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-static-methods" name="pro-static-methods"></a>
+Static Protected Member Functions</h2></td></tr>
+<tr class="memitem:a8acc527a22644d5d2270b32d1d56d9e1" id="r_a8acc527a22644d5d2270b32d1d56d9e1"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classsize__t.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a8acc527a22644d5d2270b32d1d56d9e1">toEntry</a> (T &amp;value, char *out)</td></tr>
+<tr class="memdesc:a8acc527a22644d5d2270b32d1d56d9e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a value to an argument of a command: returns the length.  <br /></td></tr>
+<tr class="separator:a8acc527a22644d5d2270b32d1d56d9e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeaf99a10966e300df3c6d45ffb9cdeb8" id="r_aeaf99a10966e300df3c6d45ffb9cdeb8"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classsize__t.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#aeaf99a10966e300df3c6d45ffb9cdeb8">toText</a> (double value, char *out, std::true_type)</td></tr>
+<tr class="memdesc:aeaf99a10966e300df3c6d45ffb9cdeb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a floating point number to text: returns the length.  <br /></td></tr>
+<tr class="separator:aeaf99a10966e300df3c6d45ffb9cdeb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad9a2d4ad9b927e4d5845c30de39064ac" id="r_ad9a2d4ad9b927e4d5845c30de39064ac"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classsize__t.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#ad9a2d4ad9b927e4d5845c30de39064ac">toText</a> (int64_t value, char *out, std::false_type)</td></tr>
+<tr class="memdesc:ad9a2d4ad9b927e4d5845c30de39064ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts an integer to text: returns the length.  <br /></td></tr>
+<tr class="separator:ad9a2d4ad9b927e4d5845c30de39064ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85f8d2f852075ed8c37df2040d0e0efb" id="r_a85f8d2f852075ed8c37df2040d0e0efb"><td class="memItemLeft" align="right" valign="top">static T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a85f8d2f852075ed8c37df2040d0e0efb">toValue</a> (const char *str, std::false_type)</td></tr>
+<tr class="memdesc:a85f8d2f852075ed8c37df2040d0e0efb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the text to an integer.  <br /></td></tr>
+<tr class="separator:a85f8d2f852075ed8c37df2040d0e0efb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ce128dd47557d04e810cb599bfe42b7" id="r_a1ce128dd47557d04e810cb599bfe42b7"><td class="memItemLeft" align="right" valign="top">static T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a1ce128dd47557d04e810cb599bfe42b7">toValue</a> (const char *str, std::true_type)</td></tr>
+<tr class="memdesc:a1ce128dd47557d04e810cb599bfe42b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the text to a floating point number.  <br /></td></tr>
+<tr class="separator:a1ce128dd47557d04e810cb599bfe42b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
 <tr class="memitem:a2393964ec1457f7107841f64f396c458" id="r_a2393964ec1457f7107841f64f396c458"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_client.html">Client</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a2393964ec1457f7107841f64f396c458">client</a></td></tr>
 <tr class="memdesc:a2393964ec1457f7107841f64f396c458"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reference to the Arduino <a class="el" href="class_client.html">Client</a> for Redis communication.  <br /></td></tr>
 <tr class="separator:a2393964ec1457f7107841f64f396c458"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2883c3afb73f39bbb13496640f8d6c1e" id="r_a2883c3afb73f39bbb13496640f8d6c1e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classuint32__t.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a2883c3afb73f39bbb13496640f8d6c1e">count_time</a> = 0</td></tr>
+<tr class="memdesc:a2883c3afb73f39bbb13496640f8d6c1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time when remote_count was received.  <br /></td></tr>
+<tr class="separator:a2883c3afb73f39bbb13496640f8d6c1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a90e112dfd1c04774eb392ad6db2903ec" id="r_a90e112dfd1c04774eb392ad6db2903ec"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classint.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a90e112dfd1c04774eb392ad6db2903ec">expire_seconds</a> = 0</td></tr>
 <tr class="memdesc:a90e112dfd1c04774eb392ad6db2903ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expiration time in seconds (0 = no expiration).  <br /></td></tr>
 <tr class="separator:a90e112dfd1c04774eb392ad6db2903ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa6ef6999c2d5523f7285f08a788a04f7" id="r_aa6ef6999c2d5523f7285f08a788a04f7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#aa6ef6999c2d5523f7285f08a788a04f7">has_written</a> = false</td></tr>
-<tr class="memdesc:aa6ef6999c2d5523f7285f08a788a04f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if any write operation has occurred.  <br /></td></tr>
-<tr class="separator:aa6ef6999c2d5523f7285f08a788a04f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5f1f66ccba16b847847dde817bea527" id="r_ae5f1f66ccba16b847847dde817bea527"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#ae5f1f66ccba16b847847dde817bea527">is_count_valid</a> = false</td></tr>
+<tr class="memdesc:ae5f1f66ccba16b847847dde817bea527"><td class="mdescLeft">&#160;</td><td class="mdescRight">False if remote_count is not known.  <br /></td></tr>
+<tr class="separator:ae5f1f66ccba16b847847dde817bea527"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad7fb00e8417c730b8cd0be5bab3509ff" id="r_ad7fb00e8417c730b8cd0be5bab3509ff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#ad7fb00e8417c730b8cd0be5bab3509ff">is_lpop_count</a> = true</td></tr>
+<tr class="memdesc:ad7fb00e8417c730b8cd0be5bab3509ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">False if LPOP does not support a count.  <br /></td></tr>
+<tr class="separator:ad7fb00e8417c730b8cd0be5bab3509ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4299952eb301bb1c20591ea966c40baf" id="r_a4299952eb301bb1c20591ea966c40baf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a4299952eb301bb1c20591ea966c40baf">is_persist_pending</a> = false</td></tr>
+<tr class="memdesc:a4299952eb301bb1c20591ea966c40baf"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if we need to send a PERSIST.  <br /></td></tr>
+<tr class="separator:a4299952eb301bb1c20591ea966c40baf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acd3d88da3c0e0313c3645ff34f62f542" id="r_acd3d88da3c0e0313c3645ff34f62f542"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#acd3d88da3c0e0313c3645ff34f62f542">key</a></td></tr>
 <tr class="memdesc:acd3d88da3c0e0313c3645ff34f62f542"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redis key for the buffer.  <br /></td></tr>
 <tr class="separator:acd3d88da3c0e0313c3645ff34f62f542"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -255,30 +351,116 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a8f477b56ca38ff5ca75ae68638660fac" id="r_a8f477b56ca38ff5ca75ae68638660fac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classaudio__tools_1_1_single_buffer.html">SingleBuffer</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a8f477b56ca38ff5ca75ae68638660fac">read_buf</a></td></tr>
 <tr class="memdesc:a8f477b56ca38ff5ca75ae68638660fac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Local buffer for pending reads.  <br /></td></tr>
 <tr class="separator:a8f477b56ca38ff5ca75ae68638660fac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af59430acab0a8f0968b8aa81df573e75" id="r_af59430acab0a8f0968b8aa81df573e75"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classuint32__t.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#af59430acab0a8f0968b8aa81df573e75">refresh_ms</a> = 20</td></tr>
+<tr class="memdesc:af59430acab0a8f0968b8aa81df573e75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Max age of remote_count.  <br /></td></tr>
+<tr class="separator:af59430acab0a8f0968b8aa81df573e75"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6057110828a75fbc9449466f03ca59c9" id="r_a6057110828a75fbc9449466f03ca59c9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classsize__t.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a6057110828a75fbc9449466f03ca59c9">remote_count</a> = 0</td></tr>
+<tr class="memdesc:a6057110828a75fbc9449466f03ca59c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Known number of entries on the server.  <br /></td></tr>
+<tr class="separator:a6057110828a75fbc9449466f03ca59c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aebedc54b20f701b9390e36236a1fa698" id="r_aebedc54b20f701b9390e36236a1fa698"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classuint8__t.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#aebedc54b20f701b9390e36236a1fa698">rx</a> [256]</td></tr>
+<tr class="memdesc:aebedc54b20f701b9390e36236a1fa698"><td class="mdescLeft">&#160;</td><td class="mdescRight">Received data.  <br /></td></tr>
+<tr class="separator:aebedc54b20f701b9390e36236a1fa698"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a28a8136ea6c6e4aad195f748270e7d3c" id="r_a28a8136ea6c6e4aad195f748270e7d3c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classsize__t.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a28a8136ea6c6e4aad195f748270e7d3c">rx_len</a> = 0</td></tr>
+<tr class="separator:a28a8136ea6c6e4aad195f748270e7d3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18ba36984c92cc45ebe6bd65acc25eac" id="r_a18ba36984c92cc45ebe6bd65acc25eac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classsize__t.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a18ba36984c92cc45ebe6bd65acc25eac">rx_pos</a> = 0</td></tr>
+<tr class="separator:a18ba36984c92cc45ebe6bd65acc25eac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a887ddc114321812c4fba46c7287b6ea2" id="r_a887ddc114321812c4fba46c7287b6ea2"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a887ddc114321812c4fba46c7287b6ea2">text</a> [<a class="el" href="classaudio__tools_1_1_redis_buffer.html#ae9a8f2f845dce21bd399d1f8971f44af">kMaxText</a>]</td></tr>
+<tr class="memdesc:a887ddc114321812c4fba46c7287b6ea2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Last received line or value.  <br /></td></tr>
+<tr class="separator:a887ddc114321812c4fba46c7287b6ea2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca14dfa629015ee4cc42bd01d9933944" id="r_aca14dfa629015ee4cc42bd01d9933944"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classuint32__t.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#aca14dfa629015ee4cc42bd01d9933944">timeout_ms</a> = 5000</td></tr>
+<tr class="memdesc:aca14dfa629015ee4cc42bd01d9933944"><td class="mdescLeft">&#160;</td><td class="mdescRight">Max time to wait for the server.  <br /></td></tr>
+<tr class="separator:aca14dfa629015ee4cc42bd01d9933944"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab677119bba928cdaaf088742ba0d9710" id="r_ab677119bba928cdaaf088742ba0d9710"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classaudio__tools_1_1_vector.html">Vector</a>&lt; <a class="el" href="classuint8__t.html">uint8_t</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#ab677119bba928cdaaf088742ba0d9710">tx</a></td></tr>
+<tr class="memdesc:ab677119bba928cdaaf088742ba0d9710"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data to be sent.  <br /></td></tr>
+<tr class="separator:ab677119bba928cdaaf088742ba0d9710"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f02c1eea64251a56e2a9a56ed4ba5d1" id="r_a7f02c1eea64251a56e2a9a56ed4ba5d1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classsize__t.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a7f02c1eea64251a56e2a9a56ed4ba5d1">tx_len</a> = 0</td></tr>
+<tr class="separator:a7f02c1eea64251a56e2a9a56ed4ba5d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a05fe3b2d2fb4037c4f826c25aaf04c35" id="r_a05fe3b2d2fb4037c4f826c25aaf04c35"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classaudio__tools_1_1_single_buffer.html">SingleBuffer</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#a05fe3b2d2fb4037c4f826c25aaf04c35">write_buf</a></td></tr>
 <tr class="memdesc:a05fe3b2d2fb4037c4f826c25aaf04c35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Local buffer for pending writes.  <br /></td></tr>
 <tr class="separator:a05fe3b2d2fb4037c4f826c25aaf04c35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-static-attribs" name="pro-static-attribs"></a>
+Static Protected Attributes</h2></td></tr>
+<tr class="memitem:ae9a8f2f845dce21bd399d1f8971f44af" id="r_ae9a8f2f845dce21bd399d1f8971f44af"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="classsize__t.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_redis_buffer.html#ae9a8f2f845dce21bd399d1f8971f44af">kMaxText</a> = 64</td></tr>
+<tr class="memdesc:ae9a8f2f845dce21bd399d1f8971f44af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Max length of a value or status line: any additional text is ignored.  <br /></td></tr>
+<tr class="separator:ae9a8f2f845dce21bd399d1f8971f44af"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
 class audio_tools::RedisBuffer&lt; T &gt;</div><p>Buffer implementation that stores and retrieves data from a Redis server using the Arduino <a class="el" href="class_client.html">Client</a>. </p>
-<p>This buffer uses a Redis list as a circular buffer and batches read/write operations for efficiency. Individual write/read calls are buffered locally using <a class="el" href="classaudio__tools_1_1_single_buffer.html" title="A simple Buffer implementation which just uses a (dynamically sized) array.">SingleBuffer</a> and only sent to Redis in bulk when writeArray/readArray is called or when the buffer is full/empty. This reduces network overhead and improves performance for streaming scenarios.</p>
+<p>This buffer uses a Redis list as a FIFO queue and batches read/write operations for efficiency: written values are collected in a local buffer which is sent to Redis when it is full, when <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a04f2540d940cc37b5c2538ed8e5b54be" title="Sends all pending writes to Redis.">flush()</a> is called, or when the data is needed for reading. Values are also read from Redis in batches. This reduces the network overhead and improves the performance for streaming scenarios.</p>
 <ul>
-<li>Uses RPUSH for writing and LPOP for reading from Redis.</li>
+<li>Uses RPUSH for writing and LPOP for reading from Redis. LPOP with a count needs Redis 6.2: for older servers we automatically use LRANGE and LTRIM, which must not be used by multiple readers at the same time.</li>
+<li>Each value is stored as text in a separate list entry.</li>
 <li>All Redis commands are constructed using the RESP protocol and sent via the Arduino <a class="el" href="class_client.html">Client</a> API.</li>
 <li>The buffer size for local batching can be configured via the constructor.</li>
 <li>Supports automatic expiration of the Redis key after a specified number of seconds.</li>
+<li>If the server does not answer in time or if the reply is invalid, the client is stopped, because the following replies could not be assigned any more. Just connect the client again to continue.</li>
+<li>Values which could not be sent are kept and sent again with the next flush. If only the confirmation of the server was lost, they are therefore stored twice.</li>
 </ul>
-<dl class="section note"><dt>Note</dt><dd>Supported only on Arduino platforms with network support (e.g., ESP32, Ethernet) and the Arduino <a class="el" href="class_client.html">Client</a> library!</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>If the data is read by another device, call <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a04f2540d940cc37b5c2538ed8e5b54be" title="Sends all pending writes to Redis.">flush()</a> after the last write: otherwise an incomplete batch stays in the local buffer.</dd>
+<dd>
+Supported only on Arduino platforms with network support (e.g., ESP32, Ethernet) and the Arduino <a class="el" href="class_client.html">Client</a> library!</dd></dl>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">T</td><td>Data type to buffer (e.g., uint8_t, int16_t) </td></tr>
+    <tr><td class="paramname">T</td><td>Data type to buffer (e.g., uint8_t, int16_t, float) </td></tr>
   </table>
   </dd>
 </dl>
-</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
+<a id="a21a78eb96c2a2a395353414002356fdd" name="a21a78eb96c2a2a395353414002356fdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21a78eb96c2a2a395353414002356fdd">&#9670;&#160;</a></span>IsFloat</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a21a78eb96c2a2a395353414002356fdd">IsFloat</a> =  typename std::is_floating_point&lt;<a class="el" href="classaudio__tools_1_1_redis_buffer.html#a5a218ccc74c01592a8235b17885a0cc0">Number</a>&gt;::type</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5a218ccc74c01592a8235b17885a0cc0" name="a5a218ccc74c01592a8235b17885a0cc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a218ccc74c01592a8235b17885a0cc0">&#9670;&#160;</a></span>Number</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a5a218ccc74c01592a8235b17885a0cc0">Number</a> =  decltype(+std::declval&lt;T&amp;&gt;())</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Built in type which is used to convert T: e.g. int for int24_t. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a2a44c2a3056b80a5a958dec71f3f5cf3" name="a2a44c2a3056b80a5a958dec71f3f5cf3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2a44c2a3056b80a5a958dec71f3f5cf3">&#9670;&#160;</a></span>RedisBuffer()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a44c2a3056b80a5a958dec71f3f5cf3">&#9670;&#160;</a></span>RedisBuffer() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -334,14 +516,73 @@ template&lt;typename T &gt; </div>
 <p>Constructs a <a class="el" href="classaudio__tools_1_1_redis_buffer.html" title="Buffer implementation that stores and retrieves data from a Redis server using the Arduino Client.">RedisBuffer</a>. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">client</td><td>Reference to a connected Arduino <a class="el" href="class_client.html">Client</a> (e.g., WiFiClient, EthernetClient). </td></tr>
+    <tr><td class="paramname">client</td><td>Reference to a connected Arduino <a class="el" href="class_client.html">Client</a> (e.g., WiFiClient, EthernetClient). It must exist longer than this object. </td></tr>
     <tr><td class="paramname">key</td><td>Redis key to use for the buffer (list). </td></tr>
-    <tr><td class="paramname">max_size</td><td>Maximum number of elements in the buffer. </td></tr>
+    <tr><td class="paramname">max_size</td><td>Maximum number of elements in the buffer (0 = no limit). </td></tr>
     <tr><td class="paramname">local_buf_size</td><td>Size of the local buffer for batching (default: 512). </td></tr>
     <tr><td class="paramname">expire_seconds</td><td>Number of seconds after which the Redis key should expire (0 = no expiration). </td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="add0af0ef5007f86066c9762be971a0f9" name="add0af0ef5007f86066c9762be971a0f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add0af0ef5007f86066c9762be971a0f9">&#9670;&#160;</a></span>~RedisBuffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">~<a class="el" href="classaudio__tools_1_1_redis_buffer.html">RedisBuffer</a> </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sends the pending writes. </p>
+
+</div>
+</div>
+<a id="a24cdbb1ea6d81fd1955dc29d1170b9cd" name="a24cdbb1ea6d81fd1955dc29d1170b9cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24cdbb1ea6d81fd1955dc29d1170b9cd">&#9670;&#160;</a></span>RedisBuffer() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classaudio__tools_1_1_redis_buffer.html">RedisBuffer</a> </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classaudio__tools_1_1_redis_buffer.html">RedisBuffer</a>&lt; T &gt; &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Not copyable: pending writes would be sent multiple times. </p>
 
 </div>
 </div>
@@ -403,7 +644,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Returns the number of elements available to read (local + Redis). Flushes any pending writes before checking. </p>
+<p>Returns the number of elements available to read (local + Redis), including the pending writes. </p>
 <dl class="section return"><dt>Returns</dt><dd>Number of available elements. </dd></dl>
 
 <p>Implements <a class="el" href="classaudio__tools_1_1_base_buffer.html#aebd60457902debb30b07971a16f24ebd">BaseBuffer&lt; T &gt;</a>.</p>
@@ -435,7 +676,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Returns the number of elements that can be written before reaching max_size. There are are no checks in place that would prevent that the size values is exeeded: This is for information only! </p>
+<p>Returns the number of elements that can be written before reaching max_size. </p>
 <dl class="section return"><dt>Returns</dt><dd>Number of available slots for writing. </dd></dl>
 
 <p>Implements <a class="el" href="classaudio__tools_1_1_base_buffer.html#a9953a7c3a981eb3a83adb4f9ecfb9ac5">BaseBuffer&lt; T &gt;</a>.</p>
@@ -557,8 +798,8 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
-<a id="aa6921413b2e41b38015f0361c3d3447e" name="aa6921413b2e41b38015f0361c3d3447e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa6921413b2e41b38015f0361c3d3447e">&#9670;&#160;</a></span>clearResponse()</h2>
+<a id="a1c9e8d74725af5b1f38332ede74262c0" name="a1c9e8d74725af5b1f38332ede74262c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c9e8d74725af5b1f38332ede74262c0">&#9670;&#160;</a></span>fail()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -569,9 +810,10 @@ template&lt;typename T &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void clearResponse </td>
+          <td class="memname"><a class="el" href="classbool.html">bool</a> fail </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>msg</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -581,6 +823,8 @@ template&lt;typename T &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>The state of the connection is not known any more, so we close it. </p>
 
 </div>
 </div>
@@ -609,40 +853,12 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Fills the local read buffer from Redis using LRANGE. After reading, removes the items from Redis using LTRIM. </p>
+<p>Fills the (empty) local read buffer from Redis using LPOP with a count, or LRANGE and LTRIM if this is not supported by the server. </p>
 
 </div>
 </div>
-<a id="ad3aed50bc3b4459454ccb8c64f5ced5a" name="ad3aed50bc3b4459454ccb8c64f5ced5a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad3aed50bc3b4459454ccb8c64f5ced5a">&#9670;&#160;</a></span>flush()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">virtual void flush </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">virtual</span><span class="mlabel">inherited</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Submit any partially-filled write buffer so the reader can access it. Only meaningful for NBuffer-style block pools; no-op for ring buffers. </p>
-
-<p>Reimplemented in <a class="el" href="classaudio__tools_1_1_n_buffer.html#adac116554b543b7c4228c018a85882f5">NBuffer&lt; T &gt;</a>.</p>
-
-</div>
-</div>
-<a id="a3591c669cb538047dd8191429e04a01f" name="a3591c669cb538047dd8191429e04a01f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3591c669cb538047dd8191429e04a01f">&#9670;&#160;</a></span>flushWrite()</h2>
+<a id="a04f2540d940cc37b5c2538ed8e5b54be" name="a04f2540d940cc37b5c2538ed8e5b54be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04f2540d940cc37b5c2538ed8e5b54be">&#9670;&#160;</a></span>flush()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -653,7 +869,38 @@ template&lt;typename T &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void flushWrite </td>
+          <td class="memname">void flush </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sends all pending writes to Redis. </p>
+
+<p>Reimplemented from <a class="el" href="classaudio__tools_1_1_base_buffer.html#ad3aed50bc3b4459454ccb8c64f5ced5a">BaseBuffer&lt; T &gt;</a>.</p>
+
+</div>
+</div>
+<a id="af121198646666c06714c960ad4336d70" name="af121198646666c06714c960ad4336d70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af121198646666c06714c960ad4336d70">&#9670;&#160;</a></span>flushWrite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classbool.html">bool</a> flushWrite </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -666,7 +913,8 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Flushes buffered writes to Redis using RPUSH and sets expiration if configured. </p>
+<p>Sends buffered writes to Redis using RPUSH and sets expiration if configured. </p>
+<dl class="section return"><dt>Returns</dt><dd>false if there was an error: the data is kept in this case. </dd></dl>
 
 </div>
 </div>
@@ -694,6 +942,33 @@ template&lt;typename T &gt; </div>
 </div><div class="memdoc">
 
 <p>Returns the free space of the buffer in %. </p>
+
+</div>
+</div>
+<a id="a772f8f0487e0d3804e9da7585e23a29a" name="a772f8f0487e0d3804e9da7585e23a29a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a772f8f0487e0d3804e9da7585e23a29a">&#9670;&#160;</a></span>isConnected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classbool.html">bool</a> isConnected </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -751,6 +1026,35 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
+<a id="a6619ba26f84b097bd131c215cca4eea5" name="a6619ba26f84b097bd131c215cca4eea5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6619ba26f84b097bd131c215cca4eea5">&#9670;&#160;</a></span>knownSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsize__t.html">size_t</a> knownSize </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of entries w/o accessing the server. </p>
+
+</div>
+</div>
 <a id="abcd92c9b245692b77908d66e3cbc7bc5" name="abcd92c9b245692b77908d66e3cbc7bc5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abcd92c9b245692b77908d66e3cbc7bc5">&#9670;&#160;</a></span>levelPercent()</h2>
 
@@ -775,6 +1079,34 @@ template&lt;typename T &gt; </div>
 </div><div class="memdoc">
 
 <p>Returns the level of the buffer in %. </p>
+
+</div>
+</div>
+<a id="a0aae7b8a5fcb199e3099be0a88b7c62c" name="a0aae7b8a5fcb199e3099be0a88b7c62c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0aae7b8a5fcb199e3099be0a88b7c62c">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classaudio__tools_1_1_redis_buffer.html">RedisBuffer</a> &amp; operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classaudio__tools_1_1_redis_buffer.html">RedisBuffer</a>&lt; T &gt; &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -804,7 +1136,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Peeks at the next value in Redis directly (no local buffer). Flushes any pending writes before peeking. </p>
+<p>Provides the next value w/o removing it from the buffer. The local read buffer is refilled from Redis when it is empty. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">result</td><td>Reference to store the peeked value. </td></tr>
@@ -814,6 +1146,35 @@ template&lt;typename T &gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>true if a value was available, false otherwise. </dd></dl>
 
 <p>Implements <a class="el" href="classaudio__tools_1_1_base_buffer.html#ab3d3cc5cf367237f9a55286639a8a889">BaseBuffer&lt; T &gt;</a>.</p>
+
+</div>
+</div>
+<a id="a0551c1ea33ccc5de1fe8a6b2745d7adf" name="a0551c1ea33ccc5de1fe8a6b2745d7adf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0551c1ea33ccc5de1fe8a6b2745d7adf">&#9670;&#160;</a></span>persist()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void persist </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Removes the expiration of the key. </p>
 
 </div>
 </div>
@@ -843,7 +1204,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Reads a single value from Redis directly (no local buffer). Flushes any pending writes before reading. </p>
+<p>Reads a single value from the local read buffer, which is refilled from Redis when it is empty. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">result</td><td>Reference to store the read value. </td></tr>
@@ -892,7 +1253,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Reads multiple values from the buffer in one batch. Flushes any pending writes before reading. </p>
+<p>Reads multiple values from the buffer in one batch. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">data</td><td>Array to store the read values. </td></tr>
@@ -906,8 +1267,8 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
-<a id="ae56e07cedbdbfafb3ef36b5743a6e174" name="ae56e07cedbdbfafb3ef36b5743a6e174"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae56e07cedbdbfafb3ef36b5743a6e174">&#9670;&#160;</a></span>readResponse()</h2>
+<a id="a73923f31b15d418685f6b2d882915adb" name="a73923f31b15d418685f6b2d882915adb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73923f31b15d418685f6b2d882915adb">&#9670;&#160;</a></span>readBulk()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -918,7 +1279,37 @@ template&lt;typename T &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html">RedisResult</a> readResponse </td>
+          <td class="memname"><a class="el" href="classbool.html">bool</a> readBulk </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classlong.html">long</a>&#160;</td>
+          <td class="paramname"><em>size</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reads a value with the indicated length into text. </p>
+
+</div>
+</div>
+<a id="adc389622697a627d9a830a6704905561" name="adc389622697a627d9a830a6704905561"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc389622697a627d9a830a6704905561">&#9670;&#160;</a></span>readChar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classint.html">int</a> readChar </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -931,10 +1322,73 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Reads a single line response from the Redis server and parses it into a <a class="el" href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html">RedisResult</a>. </p>
-<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html">RedisResult</a> structure with parsed response. </dd></dl>
-<p>this is a length prefix line</p>
-<p>Remove any leading or trailing whitespace</p>
+<p>Provides the next received character or -1 if there was an error. </p>
+
+</div>
+</div>
+<a id="a986d1e4dee1be06e31a781ce4b847fe0" name="a986d1e4dee1be06e31a781ce4b847fe0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a986d1e4dee1be06e31a781ce4b847fe0">&#9670;&#160;</a></span>readLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classbool.html">bool</a> readLine </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reads a line (w/o the line end) into text. </p>
+
+</div>
+</div>
+<a id="aa1d69e4035f5fb3d80597e528feb1f71" name="aa1d69e4035f5fb3d80597e528feb1f71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1d69e4035f5fb3d80597e528feb1f71">&#9670;&#160;</a></span>readResponse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html">RedisResult</a> readResponse </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classaudio__tools_1_1_single_buffer.html">SingleBuffer</a>&lt; T &gt; *&#160;</td>
+          <td class="paramname"><em>values</em> = <code>nullptr</code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reads the complete response from the Redis server and parses it into a <a class="el" href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html" title="Reply of the server.">RedisResult</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">values</td><td>Optional buffer which receives the values of an array. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html" title="Reply of the server.">RedisResult</a> structure with parsed response. </dd></dl>
 
 </div>
 </div>
@@ -1000,6 +1454,35 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
+<a id="ac0d5fd098dd982b92e4f1d999ee01208" name="ac0d5fd098dd982b92e4f1d999ee01208"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0d5fd098dd982b92e4f1d999ee01208">&#9670;&#160;</a></span>reserve()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classbool.html">bool</a> reserve </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classsize__t.html">size_t</a>&#160;</td>
+          <td class="paramname"><em>len</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Makes sure that a command fits into the send buffer: sending it in multiple small parts is slow, because TCP waits for the confirmations </p>
+
+</div>
+</div>
 <a id="aebfcdbbd0fe4efbff10b180be50ca6bc" name="aebfcdbbd0fe4efbff10b180be50ca6bc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aebfcdbbd0fe4efbff10b180be50ca6bc">&#9670;&#160;</a></span>reset()</h2>
 
@@ -1025,7 +1508,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Clears the buffer both locally and on the Redis server. Flushes any pending writes before clearing. </p>
+<p>Clears the buffer both locally and on the Redis server. Pending writes are dropped. </p>
 
 <p>Implements <a class="el" href="classaudio__tools_1_1_base_buffer.html#a20dcbdfbd0ec77afc802522bb7e379c1">BaseBuffer&lt; T &gt;</a>.</p>
 
@@ -1057,14 +1540,14 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Resizes the maximum buffer size. This operation is only allowed before any write has occurred. </p>
+<p>Changes the maximum buffer size. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">size</td><td>New maximum size. </td></tr>
+    <tr><td class="paramname">size</td><td>New maximum size (0 = no limit). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if resized, false if any write has already occurred. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true if resized, false if the buffer contains more elements. </dd></dl>
 
 <p>Reimplemented from <a class="el" href="classaudio__tools_1_1_base_buffer.html#a3ae9b97a38452cf187897592e1e0968a">BaseBuffer&lt; T &gt;</a>.</p>
 
@@ -1110,8 +1593,77 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
-<a id="a47be5a30c4e8f6f21bcde6dbea3530ff" name="a47be5a30c4e8f6f21bcde6dbea3530ff"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a47be5a30c4e8f6f21bcde6dbea3530ff">&#9670;&#160;</a></span>sendCommand()</h2>
+<a id="a7f268c4fc57e5046661106ccd6d017be" name="a7f268c4fc57e5046661106ccd6d017be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f268c4fc57e5046661106ccd6d017be">&#9670;&#160;</a></span>send()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classbool.html">bool</a> send </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classsize__t.html">size_t</a>&#160;</td>
+          <td class="paramname"><em>len</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds the data to the send buffer, which is sent when it is full. </p>
+
+</div>
+</div>
+<a id="aaba401c9e5e0e275c7dd1e25494c956c" name="aaba401c9e5e0e275c7dd1e25494c956c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaba401c9e5e0e275c7dd1e25494c956c">&#9670;&#160;</a></span>sendBuffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classbool.html">bool</a> sendBuffer </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sends the content of the send buffer. </p>
+
+</div>
+</div>
+<a id="a6e0405b3e59ee93862700a9a29db11de" name="a6e0405b3e59ee93862700a9a29db11de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e0405b3e59ee93862700a9a29db11de">&#9670;&#160;</a></span>sendCommand()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1125,8 +1677,18 @@ template&lt;typename T &gt; </div>
           <td class="memname"><a class="el" href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html">RedisResult</a> sendCommand </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;&#160;</td>
-          <td class="paramname"><em>cmd</em></td><td>)</td>
+          <td class="paramname"><em>cmd</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="classaudio__tools_1_1_single_buffer.html">SingleBuffer</a>&lt; T &gt; *&#160;</td>
+          <td class="paramname"><em>values</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -1140,10 +1702,39 @@ template&lt;typename T &gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cmd</td><td>Command string in RESP format. </td></tr>
+    <tr><td class="paramname">values</td><td>Optional buffer which receives the values of an array. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html">RedisResult</a> structure with parsed response. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structaudio__tools_1_1_redis_buffer_1_1_redis_result.html" title="Reply of the server.">RedisResult</a> structure with parsed response. </dd></dl>
+
+</div>
+</div>
+<a id="ad8d2faa30f63170fd1ed54e12dfa0156" name="ad8d2faa30f63170fd1ed54e12dfa0156"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8d2faa30f63170fd1ed54e12dfa0156">&#9670;&#160;</a></span>setCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setCount </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classsize__t.html">size_t</a>&#160;</td>
+          <td class="paramname"><em>count</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -1173,13 +1764,79 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Sets the expiration time (in seconds) for the Redis key. The expiration will be refreshed on every write/flush. </p>
+<p>Sets the expiration time (in seconds) for the Redis key. The expiration will be refreshed whenever data is sent to Redis. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">seconds</td><td>Expiration time in seconds (0 = no expiration). </td></tr>
+    <tr><td class="paramname">seconds</td><td>Expiration time in seconds (0 = no expiration: this also removes an expiration which is already active). </td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="acd161472313453900be03125625bdf3e" name="acd161472313453900be03125625bdf3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd161472313453900be03125625bdf3e">&#9670;&#160;</a></span>setRefreshInterval()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setRefreshInterval </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classuint32__t.html">uint32_t</a>&#160;</td>
+          <td class="paramname"><em>ms</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Defines how long the number of entries on the server is cached, so that <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a692e2b18b3c2452e38e3f558ad87e9a5" title="Returns the number of elements available to read (local + Redis), including the pending writes.">available()</a>, <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a87b51853b7bf1bc90d9efa9f3b8d4fea" title="Returns the number of elements that can be written before reaching max_size.">availableForWrite()</a> and <a class="el" href="classaudio__tools_1_1_base_buffer.html#aac0ab007845c29d8d4c9b96a3cbbe2c9" title="checks if the buffer is full">isFull()</a> do not need to access the network each time. Changes by other devices are visible after this time at the latest. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ms</td><td>Time in ms (default: 20, 0 = always ask the server) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a467cf83e47976a3a12f4ecd28384c126" name="a467cf83e47976a3a12f4ecd28384c126"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a467cf83e47976a3a12f4ecd28384c126">&#9670;&#160;</a></span>setTimeout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setTimeout </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classuint32__t.html">uint32_t</a>&#160;</td>
+          <td class="paramname"><em>ms</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Defines how long we wait for the server in ms (default: 5000) </p>
 
 </div>
 </div>
@@ -1209,9 +1866,250 @@ template&lt;typename T &gt; </div>
 </div><div class="memdoc">
 
 <p>Returns the maximum capacity of the buffer. </p>
-<dl class="section return"><dt>Returns</dt><dd>Maximum number of elements. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Maximum number of elements (0 = no limit). </dd></dl>
 
 <p>Implements <a class="el" href="classaudio__tools_1_1_base_buffer.html#a56d807462b9d24ed3ac7ff22a5418953">BaseBuffer&lt; T &gt;</a>.</p>
+
+</div>
+</div>
+<a id="a8acc527a22644d5d2270b32d1d56d9e1" name="a8acc527a22644d5d2270b32d1d56d9e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8acc527a22644d5d2270b32d1d56d9e1">&#9670;&#160;</a></span>toEntry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classsize__t.html">size_t</a> toEntry </td>
+          <td>(</td>
+          <td class="paramtype">T &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Converts a value to an argument of a command: returns the length. </p>
+
+</div>
+</div>
+<a id="aeaf99a10966e300df3c6d45ffb9cdeb8" name="aeaf99a10966e300df3c6d45ffb9cdeb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeaf99a10966e300df3c6d45ffb9cdeb8">&#9670;&#160;</a></span>toText() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classsize__t.html">size_t</a> toText </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::true_type&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Converts a floating point number to text: returns the length. </p>
+
+</div>
+</div>
+<a id="ad9a2d4ad9b927e4d5845c30de39064ac" name="ad9a2d4ad9b927e4d5845c30de39064ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9a2d4ad9b927e4d5845c30de39064ac">&#9670;&#160;</a></span>toText() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classsize__t.html">size_t</a> toText </td>
+          <td>(</td>
+          <td class="paramtype">int64_t&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::false_type&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Converts an integer to text: returns the length. </p>
+
+</div>
+</div>
+<a id="a85f8d2f852075ed8c37df2040d0e0efb" name="a85f8d2f852075ed8c37df2040d0e0efb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85f8d2f852075ed8c37df2040d0e0efb">&#9670;&#160;</a></span>toValue() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static T toValue </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>str</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::false_type&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Converts the text to an integer. </p>
+
+</div>
+</div>
+<a id="a1ce128dd47557d04e810cb599bfe42b7" name="a1ce128dd47557d04e810cb599bfe42b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ce128dd47557d04e810cb599bfe42b7">&#9670;&#160;</a></span>toValue() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static T toValue </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>str</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::true_type&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Converts the text to a floating point number. </p>
+
+</div>
+</div>
+<a id="a18de50b34328a0656b8bbc271f33ea7d" name="a18de50b34328a0656b8bbc271f33ea7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18de50b34328a0656b8bbc271f33ea7d">&#9670;&#160;</a></span>updateCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void updateCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Determines the number of entries on the server if the value is outdated. </p>
 
 </div>
 </div>
@@ -1241,14 +2139,14 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Buffers a single value for writing to Redis. Data is only sent to Redis when the local buffer is full or writeArray is called. </p>
+<p>Buffers a single value for writing to Redis. Data is only sent to Redis when the local buffer is full or <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a04f2540d940cc37b5c2538ed8e5b54be" title="Sends all pending writes to Redis.">flush()</a> is called. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">data</td><td>Value to write. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if buffered successfully. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true if buffered successfully, false if max_size has been reached or if the local buffer is full and can not be sent. </dd></dl>
 
 <p>Implements <a class="el" href="classaudio__tools_1_1_base_buffer.html#add0fdb7ecaaeadb3a231119d7d602311">BaseBuffer&lt; T &gt;</a>.</p>
 
@@ -1290,7 +2188,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Writes multiple values to Redis in one batch. Flushes any pending writes before sending the new data. </p>
+<p>Writes multiple values. Complete batches are sent to Redis: call <a class="el" href="classaudio__tools_1_1_redis_buffer.html#a04f2540d940cc37b5c2538ed8e5b54be" title="Sends all pending writes to Redis.">flush()</a> to send the remaining values. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">data</td><td>Array of values to write. </td></tr>
@@ -1298,7 +2196,7 @@ template&lt;typename T &gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Number of values written. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Number of values written: this is less than len if the buffer is full or if there was an error. </dd></dl>
 
 <p>Reimplemented from <a class="el" href="classaudio__tools_1_1_base_buffer.html#a2b6c561aac2af64aafac1946b6e46393">BaseBuffer&lt; T &gt;</a>.</p>
 
@@ -1369,6 +2267,32 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
+<a id="a2883c3afb73f39bbb13496640f8d6c1e" name="a2883c3afb73f39bbb13496640f8d6c1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2883c3afb73f39bbb13496640f8d6c1e">&#9670;&#160;</a></span>count_time</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classuint32__t.html">uint32_t</a> count_time = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Time when remote_count was received. </p>
+
+</div>
+</div>
 <a id="a90e112dfd1c04774eb392ad6db2903ec" name="a90e112dfd1c04774eb392ad6db2903ec"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a90e112dfd1c04774eb392ad6db2903ec">&#9670;&#160;</a></span>expire_seconds</h2>
 
@@ -1395,8 +2319,8 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
-<a id="aa6ef6999c2d5523f7285f08a788a04f7" name="aa6ef6999c2d5523f7285f08a788a04f7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa6ef6999c2d5523f7285f08a788a04f7">&#9670;&#160;</a></span>has_written</h2>
+<a id="ae5f1f66ccba16b847847dde817bea527" name="ae5f1f66ccba16b847847dde817bea527"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5f1f66ccba16b847847dde817bea527">&#9670;&#160;</a></span>is_count_valid</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1407,7 +2331,7 @@ template&lt;typename T &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classbool.html">bool</a> has_written = false</td>
+          <td class="memname"><a class="el" href="classbool.html">bool</a> is_count_valid = false</td>
         </tr>
       </table>
   </td>
@@ -1417,7 +2341,59 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>True if any write operation has occurred. </p>
+<p>False if remote_count is not known. </p>
+
+</div>
+</div>
+<a id="ad7fb00e8417c730b8cd0be5bab3509ff" name="ad7fb00e8417c730b8cd0be5bab3509ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7fb00e8417c730b8cd0be5bab3509ff">&#9670;&#160;</a></span>is_lpop_count</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classbool.html">bool</a> is_lpop_count = true</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>False if LPOP does not support a count. </p>
+
+</div>
+</div>
+<a id="a4299952eb301bb1c20591ea966c40baf" name="a4299952eb301bb1c20591ea966c40baf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4299952eb301bb1c20591ea966c40baf">&#9670;&#160;</a></span>is_persist_pending</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classbool.html">bool</a> is_persist_pending = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True if we need to send a PERSIST. </p>
 
 </div>
 </div>
@@ -1444,6 +2420,32 @@ template&lt;typename T &gt; </div>
 </div><div class="memdoc">
 
 <p>Redis key for the buffer. </p>
+
+</div>
+</div>
+<a id="ae9a8f2f845dce21bd399d1f8971f44af" name="ae9a8f2f845dce21bd399d1f8971f44af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9a8f2f845dce21bd399d1f8971f44af">&#9670;&#160;</a></span>kMaxText</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr <a class="el" href="classsize__t.html">size_t</a> kMaxText = 64</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Max length of a value or status line: any additional text is ignored. </p>
 
 </div>
 </div>
@@ -1522,6 +2524,234 @@ template&lt;typename T &gt; </div>
 </div><div class="memdoc">
 
 <p>Local buffer for pending reads. </p>
+
+</div>
+</div>
+<a id="af59430acab0a8f0968b8aa81df573e75" name="af59430acab0a8f0968b8aa81df573e75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af59430acab0a8f0968b8aa81df573e75">&#9670;&#160;</a></span>refresh_ms</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classuint32__t.html">uint32_t</a> refresh_ms = 20</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Max age of remote_count. </p>
+
+</div>
+</div>
+<a id="a6057110828a75fbc9449466f03ca59c9" name="a6057110828a75fbc9449466f03ca59c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6057110828a75fbc9449466f03ca59c9">&#9670;&#160;</a></span>remote_count</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsize__t.html">size_t</a> remote_count = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Known number of entries on the server. </p>
+
+</div>
+</div>
+<a id="aebedc54b20f701b9390e36236a1fa698" name="aebedc54b20f701b9390e36236a1fa698"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebedc54b20f701b9390e36236a1fa698">&#9670;&#160;</a></span>rx</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classuint8__t.html">uint8_t</a> rx[256]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Received data. </p>
+
+</div>
+</div>
+<a id="a28a8136ea6c6e4aad195f748270e7d3c" name="a28a8136ea6c6e4aad195f748270e7d3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28a8136ea6c6e4aad195f748270e7d3c">&#9670;&#160;</a></span>rx_len</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsize__t.html">size_t</a> rx_len = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a18ba36984c92cc45ebe6bd65acc25eac" name="a18ba36984c92cc45ebe6bd65acc25eac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18ba36984c92cc45ebe6bd65acc25eac">&#9670;&#160;</a></span>rx_pos</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsize__t.html">size_t</a> rx_pos = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a887ddc114321812c4fba46c7287b6ea2" name="a887ddc114321812c4fba46c7287b6ea2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a887ddc114321812c4fba46c7287b6ea2">&#9670;&#160;</a></span>text</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">char text[<a class="el" href="classaudio__tools_1_1_redis_buffer.html#ae9a8f2f845dce21bd399d1f8971f44af">kMaxText</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Last received line or value. </p>
+
+</div>
+</div>
+<a id="aca14dfa629015ee4cc42bd01d9933944" name="aca14dfa629015ee4cc42bd01d9933944"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca14dfa629015ee4cc42bd01d9933944">&#9670;&#160;</a></span>timeout_ms</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classuint32__t.html">uint32_t</a> timeout_ms = 5000</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Max time to wait for the server. </p>
+
+</div>
+</div>
+<a id="ab677119bba928cdaaf088742ba0d9710" name="ab677119bba928cdaaf088742ba0d9710"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab677119bba928cdaaf088742ba0d9710">&#9670;&#160;</a></span>tx</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classaudio__tools_1_1_vector.html">Vector</a>&lt;<a class="el" href="classuint8__t.html">uint8_t</a>&gt; tx</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Data to be sent. </p>
+
+</div>
+</div>
+<a id="a7f02c1eea64251a56e2a9a56ed4ba5d1" name="a7f02c1eea64251a56e2a9a56ed4ba5d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f02c1eea64251a56e2a9a56ed4ba5d1">&#9670;&#160;</a></span>tx_len</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsize__t.html">size_t</a> tx_len = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
