@@ -34,7 +34,7 @@ void setup() {
   // max volume
   kit.setVolume(1.0);
 
-  // setup equilizer
+  // setup equalizer
   cfg_eq = eq.defaultConfig();
   cfg_eq.setAudioInfo(cfg); // use channels, bits_per_sample and sample_rate from kit
   cfg_eq.gain_low = 0.5; 

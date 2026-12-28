@@ -9,7 +9,7 @@
 #include "AudioTools/CoreAudio/AudioBasic/q1_14_t.h"
 
 /**
- * @defgroup equilizer Equalizer
+ * @defgroup equalizer Equalizer
  * @ingroup dsp
  * @brief Digital Equalizer
  **/
@@ -33,7 +33,7 @@ namespace audio_tools {
  * - 1.0 = no change (unity gain)
  * - 2.0 = 6dB boost
  *
- * @ingroup equilizer
+ * @ingroup equalizer
  * @author pschatzmann
  */
 struct ConfigEqualizer3Bands : public AudioInfo {
@@ -69,7 +69,7 @@ struct ConfigEqualizer3Bands : public AudioInfo {
  * logging via LOGE if it doesn't survive the round trip -- e.g. a bounded
  * fixed-point type like q1_14_t (range ~[-2,2)) silently clamping a value at
  * the edge of that range instead of representing it.
- * @ingroup equilizer
+ * @ingroup equalizer
  */
 template <typename T>
 T eqAssignCoeff(float value, const char* name) {
@@ -90,7 +90,7 @@ T eqAssignCoeff(float value, const char* name) {
  * numbers as the filter state decays toward zero. Bounded fixed-point/
  * software-float types (q1_14_t, soft_float_t) don't have this hardware
  * slowdown, so the offset is a no-op zero for them.
- * @ingroup equilizer
+ * @ingroup equalizer
  */
 template <typename T>
 struct EqDenormalGuard {
@@ -112,7 +112,7 @@ struct EqDenormalGuard<double> {
  * float) and T=q1_14_t (bit-shifted into/out of its bounded ~[-2,2) range).
  * Specialized for T=float to keep the equalizer's original
  * NumberConverter-based, normalized-to-unity-range convention unchanged.
- * @ingroup equilizer
+ * @ingroup equalizer
  */
 template <typename IntT, typename T>
 struct EqSampleConverter {
@@ -165,7 +165,7 @@ struct EqSampleConverter<IntT, float> {
  * (no template argument) is a `float`-based alias kept for backwards
  * compatibility; instantiate `Equalizer3BandsT<q1_14_t>` or
  * `Equalizer3BandsT<soft_float_t>` directly for the fixed-point variants.
- * @ingroup equilizer
+ * @ingroup equalizer
  * @author pschatzmann
  */
 template <typename T = float>
@@ -425,7 +425,7 @@ class Equalizer3BandsT : public ModifyingStream {
 
 /// `float`-based alias kept for backwards compatibility; see Equalizer3BandsT
 /// for the templated version used on FPU-less microcontrollers.
-/// @ingroup equilizer
+/// @ingroup equalizer
 using Equalizer3Bands = Equalizer3BandsT<float>;
 
 /**
@@ -437,7 +437,7 @@ using Equalizer3Bands = Equalizer3BandsT<float>;
  * @tparam T Arithmetic type used for the filter state and coefficients; see
  * Equalizer3BandsT for details. `Equalizer3BandsPerChannel` (no template
  * argument) is a `float`-based alias kept for backwards compatibility.
- * @ingroup equilizer
+ * @ingroup equalizer
  * @author pschatzmann
  */
 template <typename T = float>
@@ -802,7 +802,7 @@ class Equalizer3BandsPerChannelT : public ModifyingStream {
 /// `float`-based alias kept for backwards compatibility; see
 /// Equalizer3BandsPerChannelT for the templated version used on FPU-less
 /// microcontrollers.
-/// @ingroup equilizer
+/// @ingroup equalizer
 using Equalizer3BandsPerChannel = Equalizer3BandsPerChannelT<float>;
 
 }  // namespace audio_tools
