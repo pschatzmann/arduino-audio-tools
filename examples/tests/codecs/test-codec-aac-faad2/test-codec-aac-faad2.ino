@@ -6,7 +6,7 @@
 #include "AudioTools/AudioLibs/AudioBoardStream.h"
 #include "AudioTools/Communication/AudioHttp.h"
 
-SET_LOOP_TASK_STACK_SIZE(50 * 1024);  
+SET_LOOP_TASK_STACK_SIZE(64 * 1024);  // HE-AAC v2 needs 100 * 1024
 
 URLStream url("ssid","password");  // or replace with ICYStream to get metadata
 AudioBoardStream i2s(AudioKitEs8388V1); // final output of decoded stream

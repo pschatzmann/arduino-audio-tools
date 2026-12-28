@@ -21,8 +21,11 @@ namespace audio_tools {
  * The output is 16 bit PCM.
  *
  * On Arduino codec-faac supports max 2 channels, unless you increase its
- * MAX_CHANNELS define. HE-AAC needs about 8.5 kByte of stack: on an ESP32 call
- * e.g. SET_LOOP_TASK_STACK_SIZE(16 * 1024);
+ * MAX_CHANNELS define.
+ *
+ * Stack usage measured on an ESP32: 2.5 kByte for AAC-LC and 9 kByte for HE-AAC
+ * v1 and v2. The default of 8 kByte is only sufficient for AAC-LC, so add
+ * SET_LOOP_TASK_STACK_SIZE(16 * 1024); to your sketch to support all formats.
  * @ingroup codecs
  * @ingroup decoder
  * @author Phil Schatzmann

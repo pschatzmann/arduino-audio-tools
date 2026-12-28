@@ -25,8 +25,9 @@ namespace audio_tools {
  * setAdts(false) and use getAudioSpecificConfig() to get the ASC.
  * Only 16 bit PCM input is supported.
  *
- * The encoder needs about 9 kByte of stack: on an ESP32 call e.g.
- * SET_LOOP_TASK_STACK_SIZE(16 * 1024);
+ * Stack usage measured on an ESP32: 8 kByte for AAC-LC and 10 kByte for HE-AAC
+ * v1. This is more than the default of 8 kByte, so add
+ * SET_LOOP_TASK_STACK_SIZE(16 * 1024); to your sketch.
  * @ingroup codecs
  * @ingroup encoder
  * @author Phil Schatzmann
@@ -88,7 +89,7 @@ class AACEncoderFAAC : public AudioEncoder {
     params.input_format = FAAC_INPUT_16BIT;
     params.stream_format = use_adts ? FAAC_STREAM_ADTS : FAAC_STREAM_RAW;
     // faac rejects a bitrate for VBR and a quality for ABR and CBR
-    if (rate_control == FAAC_RC_VBR || (bitrate == 0 && quant_quality > 0)) {
+    if (rate_control == FAAC_RC_VBR || bitrate == 0) {
       params.rate_control = FAAC_RC_VBR;
       params.quality = quant_quality > 0 ? quant_quality : 100;
       params.bit_rate = 0;

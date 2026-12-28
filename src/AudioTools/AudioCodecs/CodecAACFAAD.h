@@ -36,7 +36,12 @@ namespace audio_tools {
 
 /**
  * @brief AAC Decoder using faad: https://github.com/pschatzmann/codec-faad
- * This needs a stack of around 60000 and you need to make sure that memory is allocated on PSRAM.
+ * Make sure that the memory is allocated in PSRAM.
+ *
+ * Stack usage measured on an ESP32: 47 kByte for AAC-LC, 55 kByte for HE-AAC v1
+ * and 93 kByte for HE-AAC v2. So add SET_LOOP_TASK_STACK_SIZE(64 * 1024); to your
+ * sketch, or SET_LOOP_TASK_STACK_SIZE(100 * 1024); if you need HE-AAC v2.
+ * AACDecoderFAAD3 needs much less.
  * See https://www.pschatzmann.ch/home/2023/09/12/arduino-audio-tools-faat-aac-decoder/
  * @ingroup codecs
  * @ingroup decoder

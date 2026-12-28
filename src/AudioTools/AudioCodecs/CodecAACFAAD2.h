@@ -38,8 +38,13 @@ namespace audio_tools {
 /**
  * @brief AAC Decoder (LC, HE-AAC, MAIN, LTP) using faad2:
  * https://github.com/pschatzmann/codec-faad2
- * Supports ADTS, ADIF and raw AAC. This needs a big stack and you need to make
- * sure that memory is allocated on PSRAM.
+ * Supports ADTS, ADIF and raw AAC. Make sure that the memory is allocated in
+ * PSRAM.
+ *
+ * Stack usage measured on an ESP32: 47 kByte for AAC-LC, 59 kByte for HE-AAC v1
+ * and 95 kByte for HE-AAC v2. So add SET_LOOP_TASK_STACK_SIZE(64 * 1024); to your
+ * sketch, or SET_LOOP_TASK_STACK_SIZE(100 * 1024); if you need HE-AAC v2.
+ * AACDecoderFAAD3 needs much less.
  * @ingroup codecs
  * @ingroup decoder
  * @author Phil Schatzmann
