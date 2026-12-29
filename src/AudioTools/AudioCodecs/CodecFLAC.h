@@ -52,6 +52,7 @@ class FLACDecoder : public StreamingDecoder {
 
   AudioInfo audioInfo() { 
     AudioInfo info;
+    if (decoder == nullptr) return info;
     info.sample_rate = FLAC__stream_decoder_get_sample_rate(decoder);
     info.channels = FLAC__stream_decoder_get_channels(decoder);
     info.bits_per_sample = 16; // only 16 is supported
@@ -108,7 +109,18 @@ class FLACDecoder : public StreamingDecoder {
 
   /// Process all data in the buffer
   void flush() {
-    while(FLAC__stream_decoder_process_single(decoder));
+    if (decoder == nullptr) return;
+    // process_single() keeps returning true once the stream has ended or was
+    // aborted, so we must check the state to avoid an endless loop
+    while (true) {
+      auto state = FLAC__stream_decoder_get_state(decoder);
+      if (state == FLAC__STREAM_DECODER_END_OF_STREAM ||
+          state == FLAC__STREAM_DECODER_ABORTED ||
+          state == FLAC__STREAM_DECODER_UNINITIALIZED) {
+        break;
+      }
+      if (!FLAC__stream_decoder_process_single(decoder)) break;
+    }
   }
 
 
@@ -124,6 +136,12 @@ class FLACDecoder : public StreamingDecoder {
     }
     if (p_input == nullptr) {
       LOGE("setInput was not called");
+      return false;
+    }
+    // process_single() keeps returning true after the end of the stream
+    auto state = FLAC__stream_decoder_get_state(decoder);
+    if (state == FLAC__STREAM_DECODER_END_OF_STREAM ||
+        state == FLAC__STREAM_DECODER_ABORTED) {
       return false;
     }
     if (!FLAC__stream_decoder_process_single(decoder)) {
@@ -361,6 +379,9 @@ class FLACEncoder : public AudioEncoder {
   void end() override {
     TRACED();
     if (p_encoder != nullptr) {
+      // flush the last (partial) block: FLAC__stream_encoder_delete() does not
+      // call the write callback any more
+      FLAC__stream_encoder_finish(p_encoder);
       FLAC__stream_encoder_delete(p_encoder);
       p_encoder = nullptr;
       is_open = false;
