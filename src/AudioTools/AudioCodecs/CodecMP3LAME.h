@@ -18,8 +18,6 @@ struct AudioInfoLAME : public liblame::AudioInfo  {
         bits_per_sample = 16;
     };
     AudioInfoLAME (const AudioInfoLAME  &) = default;
-
-    int quality = 7; // 0..9.  0=best (very slow).  9=worst.
 };
 
 /**
