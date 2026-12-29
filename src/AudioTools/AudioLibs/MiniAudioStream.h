@@ -312,6 +312,20 @@ class MiniAudioStream : public AudioStream {
   /// Check if playback is currently active
   bool isPlaying() const { return is_playing.load(); }
 
+  /// Set master volume [0.0 … 1.0]. Returns true on success.
+  bool setVolume(float volume) {
+    if (!is_active.load()) return false;
+    return ma_device_set_master_volume(&device_ma, volume) == MA_SUCCESS;
+  }
+
+  /// Get current master volume [0.0 … 1.0]. Returns -1 on error.
+  float getVolume() const {
+    if (!is_active.load()) return -1.f;
+    float vol = -1.f;
+    ma_device_get_master_volume(const_cast<ma_device*>(&device_ma), &vol);
+    return vol;
+  }
+
  protected:
   MiniAudioConfig config;
   ma_device_config config_ma;
