@@ -212,6 +212,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a64e9fa75beda50a9e8400ee0d4e61984"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af654b48544c195ab99fe27e7bc3ed5fe" id="r_af654b48544c195ab99fe27e7bc3ed5fe"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_base_stream.html#af654b48544c195ab99fe27e7bc3ed5fe">flush</a> () override</td></tr>
 <tr class="separator:af654b48544c195ab99fe27e7bc3ed5fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adde132ea7b25cca5886eb5f9bcc20f58" id="r_adde132ea7b25cca5886eb5f9bcc20f58"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classfloat.html">float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_mini_audio_stream.html#adde132ea7b25cca5886eb5f9bcc20f58">getVolume</a> () const</td></tr>
+<tr class="memdesc:adde132ea7b25cca5886eb5f9bcc20f58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get current master volume [0.0 … 1.0]. Returns -1 on error.  <br /></td></tr>
+<tr class="separator:adde132ea7b25cca5886eb5f9bcc20f58"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a475bc9908ea8a1d67e5cc1c1f67a71b2" id="r_a475bc9908ea8a1d67e5cc1c1f67a71b2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_audio_info_source.html#a475bc9908ea8a1d67e5cc1c1f67a71b2">isNotifyActive</a> ()</td></tr>
 <tr class="memdesc:a475bc9908ea8a1d67e5cc1c1f67a71b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the automatic <a class="el" href="structaudio__tools_1_1_audio_info.html" title="Basic Audio information which drives e.g. I2S.">AudioInfo</a> update is active.  <br /></td></tr>
 <tr class="separator:a475bc9908ea8a1d67e5cc1c1f67a71b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -237,6 +240,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a909f118906f9cf7024baae224dcd90a7" id="r_a909f118906f9cf7024baae224dcd90a7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_audio_info_source.html#a909f118906f9cf7024baae224dcd90a7">setNotifyActive</a> (<a class="el" href="classbool.html">bool</a> flag)</td></tr>
 <tr class="memdesc:a909f118906f9cf7024baae224dcd90a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deactivate/Reactivate automatic <a class="el" href="structaudio__tools_1_1_audio_info.html" title="Basic Audio information which drives e.g. I2S.">AudioInfo</a> updates: (default is active)  <br /></td></tr>
 <tr class="separator:a909f118906f9cf7024baae224dcd90a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51ee8518212691eeabea713c3cf5ff8d" id="r_a51ee8518212691eeabea713c3cf5ff8d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_mini_audio_stream.html#a51ee8518212691eeabea713c3cf5ff8d">setVolume</a> (<a class="el" href="classfloat.html">float</a> volume)</td></tr>
+<tr class="memdesc:a51ee8518212691eeabea713c3cf5ff8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set master volume [0.0 … 1.0]. Returns true on success.  <br /></td></tr>
+<tr class="separator:a51ee8518212691eeabea713c3cf5ff8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adad22dd23fc48a3b338eafe707439deb" id="r_adad22dd23fc48a3b338eafe707439deb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_base_stream.html#adad22dd23fc48a3b338eafe707439deb">setWriteBufferSize</a> (<a class="el" href="classint.html">int</a> size)</td></tr>
 <tr class="separator:adad22dd23fc48a3b338eafe707439deb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a14cc0231b25d428476a7a1e41234b79d" id="r_a14cc0231b25d428476a7a1e41234b79d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classbool.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classaudio__tools_1_1_mini_audio_stream.html#a14cc0231b25d428476a7a1e41234b79d">stopDevice</a> ()</td></tr>
@@ -744,6 +750,33 @@ Protected Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="adde132ea7b25cca5886eb5f9bcc20f58" name="adde132ea7b25cca5886eb5f9bcc20f58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adde132ea7b25cca5886eb5f9bcc20f58">&#9670;&#160;</a></span>getVolume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classfloat.html">float</a> getVolume </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get current master volume [0.0 … 1.0]. Returns -1 on error. </p>
+
+</div>
+</div>
 <a id="a475bc9908ea8a1d67e5cc1c1f67a71b2" name="a475bc9908ea8a1d67e5cc1c1f67a71b2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a475bc9908ea8a1d67e5cc1c1f67a71b2">&#9670;&#160;</a></span>isNotifyActive()</h2>
 
@@ -1128,6 +1161,34 @@ Protected Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a51ee8518212691eeabea713c3cf5ff8d" name="a51ee8518212691eeabea713c3cf5ff8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51ee8518212691eeabea713c3cf5ff8d">&#9670;&#160;</a></span>setVolume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classbool.html">bool</a> setVolume </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classfloat.html">float</a>&#160;</td>
+          <td class="paramname"><em>volume</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set master volume [0.0 … 1.0]. Returns true on success. </p>
 
 </div>
 </div>
