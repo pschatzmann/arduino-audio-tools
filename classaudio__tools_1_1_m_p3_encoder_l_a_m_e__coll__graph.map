@@ -1,73 +1,72 @@
 <map id="MP3EncoderLAME" name="MP3EncoderLAME">
-<area shape="rect" id="Node000001" title="Encodes PCM data to the MP3 format and writes the result to a stream This is basically just a wrapper..." alt="" coords="1504,393,1642,421"/>
-<area shape="rect" id="Node000002" href="$classaudio__tools_1_1_audio_encoder.html" title="Encoding of PCM data." alt="" coords="686,80,796,108"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="810,88,946,91,1030,98,1121,110,1215,130,1308,159,1399,197,1482,248,1516,282,1542,322,1560,361,1570,394,1565,392,1555,363,1537,325,1512,285,1478,252,1396,202,1307,164,1213,135,1120,116,1029,103,945,96,812,93"/>
-<area shape="rect" id="Node000003" href="$classaudio__tools_1_1_audio_writer.html" title="E.g. used by Encoders and Decoders." alt="" coords="353,5,452,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="466,28,630,61,693,78,688,81,628,66,467,33"/>
-<area shape="rect" id="Node000004" href="$classaudio__tools_1_1_audio_info_support.html" title="Supports changes to the sampling rate, bits and channels." alt="" coords="5,5,139,33"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="153,17,355,17,351,21,156,21"/>
-<area shape="rect" id="Node000005" href="$classaudio__tools_1_1_mime_source.html" title="Abstract interface for classes that can provide MIME type information." alt="" coords="351,57,454,85"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="468,73,688,89,683,92,470,78"/>
-<area shape="rect" id="Node000006" href="$structaudio__tools_1_1_audio_info.html" title="Basic Audio information which drives e.g. I2S." alt="" coords="361,109,444,137"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="458,118,629,106,687,100,683,103,629,111,461,123"/>
-<area shape="rect" id="Node000007" href="$classuint32__t.html" title=" " alt="" coords="35,57,109,85"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="123,74,212,83,310,98,363,111,358,113,309,103,211,88,126,78"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="35,109,109,137"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="123,121,362,121,359,125,126,125"/>
-<area shape="rect" id="Node000009" href="$classuint8__t.html" title=" " alt="" coords="39,269,105,297"/>
-<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="113,260,161,235,372,135,369,140,164,240,117,263"/>
-<area shape="rect" id="Node000017" title=" " alt="" coords="348,633,457,661"/>
-<area shape="poly" id="edge23_Node000017_Node000009" title=" " alt="" coords="106,304,228,390,283,433,312,460,321,479,325,495,325,526,325,555,328,571,336,588,356,613,380,633,375,634,352,616,331,591,323,573,319,556,320,525,320,496,316,480,308,463,279,437,225,395,107,309"/>
-<area shape="rect" id="Node000010" href="$classint.html" title=" " alt="" coords="53,419,91,446"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="105,422,234,395,317,384,401,379,1295,379,1405,384,1506,397,1501,398,1405,390,1295,384,401,384,318,389,235,400,108,426"/>
-<area shape="rect" id="Node000012" href="$structaudio__tools_1_1_audio_info_l_a_m_e.html" title="LAME parameters." alt="" coords="342,243,462,270"/>
-<area shape="poly" id="edge13_Node000012_Node000010" title=" " alt="" coords="84,404,121,335,142,303,161,284,187,276,233,269,344,259,340,263,233,275,188,281,164,288,146,307,126,338,89,406"/>
-<area shape="rect" id="Node000014" href="$class_print.html" title=" " alt="" coords="715,445,766,473"/>
-<area shape="poly" id="edge15_Node000014_Node000010" title=" " alt="" coords="105,430,310,431,545,443,717,456,712,459,545,448,310,436,108,434"/>
-<area shape="poly" id="edge19_Node000017_Node000010" title=" " alt="" coords="103,451,164,482,185,488,205,490,241,490,275,493,293,501,312,515,324,533,327,551,328,569,336,588,357,612,381,633,376,634,353,616,331,591,323,570,321,551,319,535,308,518,290,506,274,499,241,495,205,496,184,493,162,487,105,456"/>
-<area shape="rect" id="Node000022" href="$classaudio__tools_1_1_single_buffer.html" title=" " alt="" coords="653,928,828,956"/>
-<area shape="poly" id="edge29_Node000022_Node000010" title=" " alt="" coords="105,428,149,427,202,431,258,443,311,465,325,479,336,495,375,529,411,552,443,578,458,596,473,621,483,644,486,666,484,705,482,743,486,763,497,784,528,810,589,850,717,927,712,928,586,854,525,814,493,787,481,765,477,743,478,705,481,666,478,646,469,623,454,600,439,582,407,557,372,534,332,499,321,482,308,469,257,448,201,437,149,433,108,432"/>
-<area shape="rect" id="Node000026" href="$classaudio__tools_1_1_vector.html" title=" " alt="" coords="334,928,471,956"/>
-<area shape="poly" id="edge34_Node000026_Node000010" title=" " alt="" coords="99,455,123,479,141,507,149,535,149,559,151,580,165,601,182,612,200,616,237,611,275,607,294,613,312,627,324,651,329,686,326,770,323,855,326,889,336,914,350,928,345,928,331,917,321,891,317,855,321,770,324,686,319,653,308,630,291,618,274,613,238,617,200,621,180,617,161,604,146,582,144,559,144,536,136,510,118,483,100,460"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="1219,317,1368,345"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1383,339,1432,348,1481,361,1516,375,1549,393,1544,393,1514,380,1479,366,1431,353,1384,344"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="477,258,601,263,739,266,1295,266,1350,268,1392,276,1433,292,1481,318,1506,335,1529,355,1564,394,1558,393,1525,359,1503,339,1479,323,1431,297,1391,281,1349,273,1295,271,739,271,601,269,479,263"/>
-<area shape="rect" id="Node000013" title=" " alt="" coords="30,161,114,189"/>
-<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="127,168,216,168,264,175,311,187,355,212,390,241,384,243,352,216,309,192,263,180,215,174,131,172"/>
-<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="781,454,852,449,1505,409,1501,413,853,454,783,459"/>
-<area shape="rect" id="Node000016" href="$classaudio__tools_1_1_header_parser_m_p3.html" title="MP3 header parser that processes MP3 data incrementally and extracts complete MP3 frames...." alt="" coords="984,575,1121,602"/>
-<area shape="poly" id="edge26_Node000016_Node000014" title=" " alt="" coords="778,479,853,516,907,533,961,549,1021,574,1016,574,959,554,905,538,851,521,778,484"/>
-<area shape="rect" id="Node000029" href="$classaudio__tools_1_1_m_p3_encoder_l_a_m_e_1_1_frame_writer.html" title="Receives the output of LAME and passes it on in complete MP3 frames." alt="" coords="1242,469,1344,497"/>
-<area shape="poly" id="edge41_Node000029_Node000014" title=" " alt="" coords="781,458,1244,480,1239,482,782,464"/>
-<area shape="rect" id="Node000015" href="$classbool.html" title=" " alt="" coords="47,975,97,1002"/>
-<area shape="poly" id="edge16_Node000001_Node000015" title=" " alt="" coords="93,1011,126,1045,164,1077,266,1140,309,1163,351,1180,395,1192,442,1200,561,1206,1294,1206,1325,1198,1354,1177,1381,1144,1407,1099,1430,1047,1452,987,1490,855,1520,717,1543,589,1568,423,1572,419,1549,590,1526,718,1495,856,1457,989,1435,1049,1411,1102,1386,1147,1358,1181,1327,1203,1295,1211,561,1211,442,1205,393,1197,349,1185,307,1167,263,1145,161,1081,122,1049,93,1017"/>
-<area shape="poly" id="edge38_Node000016_Node000015" title=" " alt="" coords="111,978,232,951,308,930,318,915,320,899,321,881,332,863,370,826,408,796,444,772,480,753,551,726,622,710,776,685,863,665,959,630,1026,602,1021,604,961,635,864,670,777,691,623,715,552,731,482,758,447,777,411,801,374,830,336,866,326,883,325,899,323,917,311,935,233,956,113,983"/>
-<area shape="poly" id="edge22_Node000017_Node000015" title=" " alt="" coords="104,964,162,934,185,928,205,927,242,930,275,929,291,922,308,909,320,894,326,880,328,851,325,818,331,780,361,712,391,664,394,659,366,714,336,781,331,819,333,851,331,881,324,897,312,913,294,927,276,934,242,935,205,932,185,933,164,939,108,968"/>
-<area shape="poly" id="edge30_Node000022_Node000015" title=" " alt="" coords="95,1011,127,1038,164,1059,203,1070,235,1071,309,1059,423,1038,533,1009,704,955,699,957,534,1014,424,1043,310,1064,235,1076,202,1075,162,1064,123,1043,95,1016"/>
-<area shape="poly" id="edge37_Node000026_Node000015" title=" " alt="" coords="112,991,203,995,257,993,309,984,374,955,370,958,310,989,257,998,203,1001,113,996"/>
-<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="1136,581,1212,571,1301,554,1392,527,1437,509,1479,488,1524,454,1557,423,1562,420,1528,458,1481,492,1439,514,1394,532,1302,559,1213,577,1137,586"/>
-<area shape="poly" id="edge42_Node000029_Node000016" title=" " alt="" coords="1099,566,1262,496,1257,499,1101,570"/>
-<area shape="poly" id="edge18_Node000016_Node000017" title=" " alt="" coords="472,645,635,642,828,628,912,616,991,602,986,604,913,621,829,633,635,647,473,650"/>
-<area shape="rect" id="Node000018" title=" " alt="" coords="11,520,133,548"/>
-<area shape="poly" id="edge20_Node000017_Node000018" title=" " alt="" coords="147,535,241,544,282,551,311,561,325,573,336,588,385,632,380,633,332,592,321,577,308,565,280,556,240,549,149,540"/>
-<area shape="rect" id="Node000019" title=" " alt="" coords="36,628,108,656"/>
-<area shape="poly" id="edge21_Node000017_Node000019" title=" " alt="" coords="122,642,163,643,349,645,345,649,163,648,125,646"/>
-<area shape="rect" id="Node000020" title=" " alt="" coords="10,680,134,708"/>
-<area shape="poly" id="edge24_Node000017_Node000020" title=" " alt="" coords="148,686,227,678,309,667,349,660,345,663,310,672,227,684,151,691"/>
-<area shape="rect" id="Node000021" title=" " alt="" coords="23,732,121,760"/>
-<area shape="poly" id="edge25_Node000017_Node000021" title=" " alt="" coords="135,741,220,731,265,721,309,707,350,684,387,660,383,664,353,689,311,712,267,726,221,736,138,746"/>
-<area shape="poly" id="edge27_Node000016_Node000022" title=" " alt="" coords="787,918,828,897,873,869,918,834,958,794,992,744,1018,689,1035,638,1046,605,1050,601,1040,640,1023,691,997,746,962,798,922,838,876,873,830,902,789,923"/>
-<area shape="rect" id="Node000023" href="$classaudio__tools_1_1_base_buffer.html" title="Shared functionality of all buffers." alt="" coords="337,1079,468,1106"/>
-<area shape="poly" id="edge28_Node000022_Node000023" title=" " alt="" coords="482,1086,555,1074,593,1063,628,1047,659,1027,687,1001,727,957,732,955,691,1005,663,1031,630,1052,594,1068,557,1079,483,1091"/>
-<area shape="rect" id="Node000024" href="$classuint64__t.html" title=" " alt="" coords="365,876,440,904"/>
-<area shape="poly" id="edge31_Node000022_Node000024" title=" " alt="" coords="455,893,629,917,676,927,670,928,629,922,456,898"/>
-<area shape="rect" id="Node000025" href="$classaudio__tools_1_1_allocator.html" title="Memory allocateator which uses malloc." alt="" coords="32,1080,112,1108"/>
-<area shape="poly" id="edge32_Node000022_Node000025" title=" " alt="" coords="126,1105,196,1119,282,1131,376,1137,471,1132,554,1123,588,1113,627,1090,664,1058,693,1020,731,957,735,954,698,1023,668,1062,631,1095,590,1118,555,1128,471,1137,376,1142,281,1136,195,1124,127,1110"/>
-<area shape="poly" id="edge36_Node000026_Node000025" title=" " alt="" coords="126,1086,170,1079,217,1066,265,1046,308,1018,316,1008,320,997,323,986,332,973,364,955,359,958,336,977,328,988,325,999,321,1011,311,1022,268,1051,219,1071,171,1084,128,1091"/>
-<area shape="poly" id="edge33_Node000022_Node000026" title=" " alt="" coords="486,939,655,941,650,943,487,944"/>
-<area shape="rect" id="Node000027" href="$classuint8__t_01_5.html" title=" " alt="" coords="33,784,111,812"/>
-<area shape="poly" id="edge35_Node000026_Node000027" title=" " alt="" coords="125,785,170,780,219,782,268,793,291,804,311,819,321,830,326,842,326,866,325,890,328,902,336,913,352,927,346,928,332,917,323,904,320,891,321,866,321,843,317,833,308,822,288,809,266,799,219,787,170,786,128,789"/>
-<area shape="rect" id="Node000028" href="$classsize__t.html" title=" " alt="" coords="711,575,770,602"/>
-<area shape="poly" id="edge39_Node000016_Node000028" title=" " alt="" coords="785,586,986,587,981,590,786,591"/>
-<area shape="poly" id="edge40_Node000001_Node000029" title=" " alt="" coords="1359,483,1419,479,1479,466,1521,444,1554,423,1559,420,1524,449,1481,471,1419,484,1360,488"/>
+<area shape="rect" id="Node000001" title="Encodes PCM data to the MP3 format and writes the result to a stream This is basically just a wrapper..." alt="" coords="1504,380,1642,408"/>
+<area shape="rect" id="Node000002" href="$classaudio__tools_1_1_audio_encoder.html" title="Encoding of PCM data." alt="" coords="686,83,796,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="810,82,947,67,1031,65,1123,68,1217,79,1310,101,1400,135,1442,157,1482,184,1505,205,1524,230,1551,286,1566,340,1573,381,1568,379,1561,341,1546,288,1519,233,1501,208,1478,188,1439,162,1398,140,1309,106,1216,85,1122,73,1031,70,947,73,812,86"/>
+<area shape="rect" id="Node000003" href="$classaudio__tools_1_1_audio_writer.html" title="E.g. used by Encoders and Decoders." alt="" coords="353,109,452,137"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="466,116,687,99,683,103,469,120"/>
+<area shape="rect" id="Node000004" href="$classaudio__tools_1_1_audio_info_support.html" title="Supports changes to the sampling rate, bits and channels." alt="" coords="5,109,139,137"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="153,121,355,121,351,125,156,125"/>
+<area shape="rect" id="Node000005" href="$classaudio__tools_1_1_mime_source.html" title="Abstract interface for classes that can provide MIME type information." alt="" coords="351,5,454,33"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="467,24,546,36,630,54,707,81,702,83,628,59,545,41,470,29"/>
+<area shape="rect" id="Node000006" href="$structaudio__tools_1_1_audio_info.html" title="Basic Audio information which drives e.g. I2S." alt="" coords="361,57,444,85"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="458,73,688,91,683,94,460,78"/>
+<area shape="rect" id="Node000007" href="$classuint32__t.html" title=" " alt="" coords="35,5,109,33"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="123,22,212,31,310,46,363,59,358,61,309,51,211,36,126,26"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="35,57,109,85"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="123,69,362,69,359,73,126,73"/>
+<area shape="rect" id="Node000009" href="$classuint8__t.html" title=" " alt="" coords="39,212,105,240"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="112,203,212,152,333,95,365,84,361,88,335,100,214,157,116,206"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="348,537,457,565"/>
+<area shape="poly" id="edge22_Node000017_Node000009" title=" " alt="" coords="119,238,167,257,219,283,270,319,292,341,312,364,321,380,326,395,326,423,326,451,336,482,358,512,385,537,379,538,354,516,331,484,321,452,321,423,320,396,316,382,307,367,288,344,266,323,216,288,165,261,121,243"/>
+<area shape="rect" id="Node000010" href="$classint.html" title=" " alt="" coords="53,339,91,366"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="88,324,129,261,161,221,194,205,223,195,250,191,277,191,332,197,401,202,1295,202,1341,208,1385,223,1426,246,1464,273,1525,332,1564,380,1559,379,1521,335,1460,278,1423,251,1383,228,1340,213,1295,207,401,207,332,203,276,197,251,197,224,200,196,210,164,225,133,264,93,326"/>
+<area shape="rect" id="Node000014" href="$class_print.html" title=" " alt="" coords="715,431,766,458"/>
+<area shape="poly" id="edge14_Node000014_Node000010" title=" " alt="" coords="105,344,162,335,236,330,310,335,431,356,547,383,717,435,712,437,546,389,430,361,309,340,236,336,163,340,108,348"/>
+<area shape="poly" id="edge18_Node000017_Node000010" title=" " alt="" coords="105,365,163,386,206,392,241,392,275,396,293,404,312,417,323,433,327,449,329,464,336,482,360,512,386,537,381,538,356,515,331,485,324,466,322,449,318,435,308,421,290,408,274,401,241,397,205,398,162,391,107,369"/>
+<area shape="rect" id="Node000022" href="$classaudio__tools_1_1_single_buffer.html" title=" " alt="" coords="653,827,828,854"/>
+<area shape="poly" id="edge28_Node000022_Node000010" title=" " alt="" coords="104,343,150,337,204,336,260,345,286,355,311,369,322,381,326,395,329,408,336,422,353,440,371,453,406,470,440,489,457,504,473,525,485,555,486,582,487,607,497,636,531,670,595,724,723,826,718,826,591,728,527,674,493,639,481,608,481,582,480,556,469,527,453,507,437,493,404,475,368,458,350,444,332,425,324,410,321,396,318,384,308,373,284,360,258,350,203,342,150,342,108,347"/>
+<area shape="rect" id="Node000026" href="$classaudio__tools_1_1_vector.html" title=" " alt="" coords="334,888,471,916"/>
+<area shape="poly" id="edge33_Node000026_Node000010" title=" " alt="" coords="88,377,122,420,141,440,164,456,184,465,204,468,241,464,277,464,294,471,312,485,321,500,327,518,333,564,332,618,327,676,320,789,324,835,336,868,356,887,351,887,331,871,319,836,315,789,322,676,327,618,328,564,322,520,316,502,308,489,292,475,276,469,241,469,204,473,183,470,161,461,138,444,117,423,89,383"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="1219,303,1368,330"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1383,329,1481,353,1544,379,1539,380,1479,358,1384,334"/>
+<area shape="rect" id="Node000012" href="$structaudio__tools_1_1_audio_info_l_a_m_e.html" title="LAME parameters." alt="" coords="1233,355,1354,382"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1369,373,1506,387,1501,388,1369,378"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="1011,355,1094,382"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="1109,366,1235,368,1230,369,1111,371"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="781,439,1506,396,1502,400,782,445"/>
+<area shape="rect" id="Node000016" href="$classaudio__tools_1_1_header_parser_m_p3.html" title="MP3 header parser that processes MP3 data incrementally and extracts complete MP3 frames...." alt="" coords="984,537,1121,565"/>
+<area shape="poly" id="edge25_Node000016_Node000014" title=" " alt="" coords="776,464,814,485,853,503,920,524,987,540,981,541,919,529,851,508,811,490,776,469"/>
+<area shape="rect" id="Node000029" href="$classaudio__tools_1_1_m_p3_encoder_l_a_m_e_1_1_frame_writer.html" title="Receives the output of LAME and passes it on in complete MP3 frames." alt="" coords="1242,456,1344,484"/>
+<area shape="poly" id="edge40_Node000029_Node000014" title=" " alt="" coords="781,444,1244,466,1239,469,782,449"/>
+<area shape="rect" id="Node000015" href="$classbool.html" title=" " alt="" coords="47,827,97,854"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="106,862,126,879,141,899,150,928,150,953,151,976,155,986,165,997,211,1035,256,1060,299,1073,343,1078,441,1073,561,1067,1294,1067,1321,1061,1347,1043,1371,1015,1395,979,1440,885,1479,774,1511,659,1537,552,1567,410,1571,406,1542,553,1516,661,1484,776,1445,887,1400,981,1376,1019,1350,1047,1323,1066,1295,1072,561,1072,441,1079,343,1083,298,1078,254,1065,209,1040,161,1001,151,989,146,977,144,953,145,928,136,902,122,883,107,867"/>
+<area shape="poly" id="edge37_Node000016_Node000015" title=" " alt="" coords="111,832,228,809,281,797,308,786,317,772,319,757,321,740,332,724,354,708,382,692,453,664,539,638,635,615,829,579,987,558,982,560,829,584,636,620,541,643,455,669,384,697,357,712,336,728,326,742,324,758,322,774,311,791,282,802,230,815,113,836"/>
+<area shape="poly" id="edge21_Node000017_Node000015" title=" " alt="" coords="108,817,162,790,205,777,242,772,275,763,291,753,308,737,321,714,323,691,323,666,331,637,358,595,389,563,385,567,362,598,336,639,328,667,328,691,326,715,312,740,294,757,277,768,243,777,206,782,164,795,112,821"/>
+<area shape="poly" id="edge29_Node000022_Node000015" title=" " alt="" coords="112,838,653,838,652,843,112,843"/>
+<area shape="poly" id="edge36_Node000026_Node000015" title=" " alt="" coords="110,856,163,874,252,889,336,898,331,900,251,895,162,879,112,861"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="1135,550,1212,546,1301,535,1393,512,1437,495,1479,474,1524,440,1557,410,1562,407,1528,444,1481,479,1439,500,1394,517,1302,540,1213,552,1137,556"/>
+<area shape="poly" id="edge41_Node000029_Node000016" title=" " alt="" coords="1113,530,1194,503,1256,483,1251,485,1196,508,1115,535"/>
+<area shape="poly" id="edge17_Node000016_Node000017" title=" " alt="" coords="472,549,986,549,982,553,473,554"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="11,588,133,616"/>
+<area shape="poly" id="edge19_Node000017_Node000018" title=" " alt="" coords="147,593,309,571,349,564,345,567,310,576,149,598"/>
+<area shape="rect" id="Node000019" title=" " alt="" coords="36,640,108,668"/>
+<area shape="poly" id="edge20_Node000017_Node000019" title=" " alt="" coords="122,650,212,640,261,629,309,614,351,590,387,564,384,568,354,594,311,619,262,635,212,645,125,655"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="10,484,134,512"/>
+<area shape="poly" id="edge23_Node000017_Node000020" title=" " alt="" coords="149,505,310,530,349,538,345,541,309,535,151,510"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="23,536,121,564"/>
+<area shape="poly" id="edge24_Node000017_Node000021" title=" " alt="" coords="136,548,349,549,346,553,138,553"/>
+<area shape="poly" id="edge26_Node000016_Node000022" title=" " alt="" coords="789,817,873,772,918,741,958,705,988,669,1012,630,1044,567,1048,564,1017,632,992,672,962,709,921,745,876,776,791,822"/>
+<area shape="rect" id="Node000023" href="$classaudio__tools_1_1_base_buffer.html" title="Shared functionality of all buffers." alt="" coords="337,940,468,968"/>
+<area shape="poly" id="edge27_Node000022_Node000023" title=" " alt="" coords="483,938,554,921,628,898,676,876,714,856,719,854,678,881,630,903,556,926,484,943"/>
+<area shape="rect" id="Node000024" href="$classuint64__t.html" title=" " alt="" coords="365,737,440,765"/>
+<area shape="poly" id="edge30_Node000022_Node000024" title=" " alt="" coords="454,762,687,825,682,827,454,767"/>
+<area shape="rect" id="Node000025" href="$classaudio__tools_1_1_allocator.html" title="Memory allocateator which uses malloc." alt="" coords="32,1000,112,1028"/>
+<area shape="poly" id="edge31_Node000022_Node000025" title=" " alt="" coords="127,1018,227,1023,289,1023,356,1019,426,1010,496,995,564,972,628,941,657,920,685,896,725,856,730,854,689,900,661,924,630,945,566,977,498,1000,427,1015,357,1024,289,1028,227,1029,127,1023"/>
+<area shape="poly" id="edge35_Node000026_Node000025" title=" " alt="" coords="126,1005,215,987,263,971,308,950,320,939,332,926,355,917,359,915,335,931,324,943,311,954,265,976,216,992,127,1011"/>
+<area shape="poly" id="edge32_Node000022_Node000026" title=" " alt="" coords="485,894,556,886,628,874,704,854,698,856,630,879,556,891,487,899"/>
+<area shape="rect" id="Node000027" href="$classuint8__t_01_5.html" title=" " alt="" coords="33,912,111,940"/>
+<area shape="poly" id="edge34_Node000026_Node000027" title=" " alt="" coords="126,926,213,928,309,922,354,915,349,917,310,927,213,933,127,932"/>
+<area shape="rect" id="Node000028" href="$classsize__t.html" title=" " alt="" coords="711,653,770,681"/>
+<area shape="poly" id="edge38_Node000016_Node000028" title=" " alt="" coords="785,675,825,680,869,682,915,677,959,663,988,642,1012,615,1043,567,1047,564,1017,618,992,646,962,668,917,682,869,687,824,685,786,680"/>
+<area shape="poly" id="edge39_Node000001_Node000029" title=" " alt="" coords="1359,470,1419,466,1479,452,1521,431,1554,409,1559,406,1524,435,1481,457,1419,471,1360,475"/>
 </map>
