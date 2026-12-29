@@ -33,7 +33,6 @@ class FFTDriverKissFFT : public FFTDriver {
                 stage.resize(2 * len);
                 for (int j = 0; j < 2 * len; j++) stage[j] = 0;
             }
-            out_scale = 1.0f;
             if (p_fft_object == nullptr) p_fft_object = cpp_kiss_fft_alloc(len, false, nullptr, nullptr);
             return p_fft_object != nullptr;
         }
@@ -53,8 +52,7 @@ class FFTDriverKissFFT : public FFTDriver {
 
         void fft() override {
             if (p_fft_object == nullptr) return;
-            prepare();
-            cpp_kiss_fft(p_fft_object, k_data.data(), k_data.data());
+            transform(p_fft_object);
         };
 
         /// The inverse, not scaled (len x the signal), as with FFTReal
@@ -64,8 +62,7 @@ class FFTDriverKissFFT : public FFTDriver {
                 p_fft_object_inv = cpp_kiss_fft_alloc(len, true, nullptr, nullptr);
                 if (p_fft_object_inv == nullptr) return;
             }
-            prepare();
-            cpp_kiss_fft(p_fft_object_inv, k_data.data(), k_data.data());
+            transform(p_fft_object_inv);
         };
 
         float magnitude(int idx) override {
@@ -74,7 +71,7 @@ class FFTDriverKissFFT : public FFTDriver {
 
         /// magnitude w/o sqrt
         float magnitudeFast(int idx) override {
-            const float r = out_scale * k_data[idx].r, i = out_scale * k_data[idx].i;
+            const float r = real(idx), i = imag(idx);
             return r * r + i * i;
         }
 
@@ -83,7 +80,7 @@ class FFTDriverKissFFT : public FFTDriver {
         bool isReverseFFT() override { return true; }
 
         /// the value: after rfft() len x the signal, as with FFTReal
-        float getValue(int idx) override { return out_scale * k_data[idx].r; }
+        float getValue(int idx) override { return real(idx); }
 
         bool setBin(int pos, FFTBin &bin) { return FFTDriver::setBin(pos, bin); }
 
@@ -99,8 +96,8 @@ class FFTDriverKissFFT : public FFTDriver {
 
         bool getBin(int pos, FFTBin &bin) override {
             if (pos < 0 || pos >= len) return false;
-            bin.real = out_scale * k_data[pos].r;
-            bin.img = out_scale * k_data[pos].i;
+            bin.real = real(pos);
+            bin.img = imag(pos);
             return true;
         }
 
@@ -114,10 +111,10 @@ class FFTDriverKissFFT : public FFTDriver {
         int len = 0;
 
     protected:
-        // Fixed point: the values (re, im) as floats, scaled into the integer range before each
-        // transform (block floating point), as kissfft also divides by len in each direction
+        // Fixed point: the current values (re, im) as floats: the input, and after a transform
+        // its result, so that setters, getters and fft()/rfft() see the same data as with float.
+        // k_data is only the integer buffer of the transform.
         Vector<float> stage{0};
-        float out_scale = 1.0f;  // the result as float: k_data x out_scale
 
         void set(int idx, float re, float im) {
             if (isFixedPoint()) {
@@ -129,12 +126,18 @@ class FFTDriverKissFFT : public FFTDriver {
             }
         }
 
-        /// fixed point: the largest value to half of the range; the result is scaled back
-        void prepare() {
+        float real(int idx) { return isFixedPoint() ? stage[2 * idx] : (float)k_data[idx].r; }
+
+        float imag(int idx) { return isFixedPoint() ? stage[2 * idx + 1] : (float)k_data[idx].i; }
+
+        /// Runs the transform in place
+        void transform(kiss_fft_cfg cfg) {
             if (!isFixedPoint()) {
-                out_scale = 1.0f;
+                cpp_kiss_fft(cfg, k_data.data(), k_data.data());
                 return;
             }
+            // block floating point, as kissfft also divides by len in each direction:
+            // the largest value to half of the range; the result is scaled back
             float peak = 0;
             for (int j = 0; j < 2 * len; j++) {
                 const float v = fabsf(stage[j]);
@@ -146,7 +149,12 @@ class FFTDriverKissFFT : public FFTDriver {
                 k_data[j].r = toScalar(stage[2 * j] * gain);
                 k_data[j].i = toScalar(stage[2 * j + 1] * gain);
             }
-            out_scale = (float)len / gain;  // kissfft divided by len
+            cpp_kiss_fft(cfg, k_data.data(), k_data.data());
+            const float out_scale = (float)len / gain;  // kissfft divided by len
+            for (int j = 0; j < len; j++) {
+                stage[2 * j] = out_scale * k_data[j].r;
+                stage[2 * j + 1] = out_scale * k_data[j].i;
+            }
         }
 
         static kiss_fft_scalar toScalar(float v) { return (kiss_fft_scalar)(v < 0 ? v - 0.5f : v + 0.5f); }
